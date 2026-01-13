@@ -1,0 +1,75 @@
+<div class="table-filters-wrapper">
+    <form [formGroup]="filterForm">
+        <div class="filters-container">
+            <span class="filters-label">Filters</span>
+            
+            <tui-textfield iconStart="@tui.search" class="filter-field" tuiTextfieldSize="s">
+                <input
+                    formControlName="search"
+                    placeholder="Search Names"
+                    tuiTextfield
+                />
+            </tui-textfield>
+
+            <tui-textfield tuiChevron class="filter-field" tuiTextfieldSize="s" *ngIf="statusOptions && statusOptions.length > 0">
+                <label tuiLabel>Status</label>
+                <input
+                    formControlName="status"
+                    tuiSelect
+                    placeholder="Select Status"
+                />
+                <tui-data-list-wrapper
+                    *tuiTextfieldDropdown
+                    [items]="statusOptions"
+                />
+            </tui-textfield>
+
+            <tui-textfield tuiChevron class="filter-field" tuiTextfieldSize="s" *ngIf="planTypeOptions && planTypeOptions.length > 0">
+                <label tuiLabel>Plan Type</label>
+                <input
+                    formControlName="planType"
+                    tuiSelect
+                    placeholder="Select Plan Type"
+                />
+                <tui-data-list-wrapper
+                    *tuiTextfieldDropdown
+                    [items]="planTypeOptions"
+                />
+            </tui-textfield>
+
+            <tui-textfield class="filter-field" tuiTextfieldSize="s" *ngIf="showDatePicker" tuiChevron>
+                <label tuiLabel>Date</label>
+                <input
+                    tuiInputDate
+                    formControlName="date"
+                    placeholder="Choose dates"
+                />
+            </tui-textfield>
+
+            <button
+                size="s"
+                tuiButton
+                type="button"
+                appearance="primary"
+                class="apply-button"
+                (click)="applyFilters()"
+            >
+                Apply
+            </button>
+
+            <button
+                appearance="flat"
+                iconStart="@tui.rotate-cw"
+                size="s"
+                tuiButton
+                type="button"
+                class="clear-button"
+                [disabled]="!count()"
+                (click)="resetFilters()"
+            >
+                Clear Filters
+            </button>
+        </div>
+    </form>
+</div>
+

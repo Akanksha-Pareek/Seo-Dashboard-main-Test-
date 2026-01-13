@@ -1,0 +1,186 @@
+<div class="task-dialog">
+  <!-- <div class="dialog-header">
+    <h2>Task Creation</h2>
+    
+  </div> -->
+
+  <div class="dialog-content">
+    <div class="tabs-container">
+      <nav tuiTabs [(activeItemIndex)]="activeItemIndex">
+        <button *ngFor="let item of items.slice(0, 5); let i = index" tuiTab type="button">
+          {{ item }}
+        </button>
+      </nav>
+
+      <!-- <button
+        tuiButton
+        appearance="flat"
+        type="button"
+        class="more-button"
+        [tuiDropdown]="moreDropdown"
+      >
+        More
+      </button> -->
+    </div>
+
+    <ng-template #moreDropdown>
+      <tui-data-list>
+        <button *ngFor="let item of items.slice(3); let i = index" tuiOption type="button"
+          (click)="selectMoreItem(i + 3)">
+          {{ item }}
+        </button>
+      </tui-data-list>
+    </ng-template>
+
+
+    <div class="tab-content">
+      <div *ngIf="activeItemIndex === 0" class="tab-panel">
+        <!-- Task Creation Form -->
+        <form tuiForm="m" [formGroup]="taskCreateForm">
+
+          <tui-textfield tuiChevron [tuiTextfieldCleaner]="false">
+            <label tuiLabel>Choose a project</label>
+            <input formControlName="projectValue" tuiSelect />
+            <tui-data-list-wrapper *tuiTextfieldDropdown new [items]="projectsList" />
+          </tui-textfield>
+
+          <tui-input-date formControlName="dateValue" appearance="s">
+            <label tuiLabel>Choose a date</label>
+            <input placeholder="Select a date" tuiTextfieldLegacy />
+          </tui-input-date>
+          <tui-error formControlName="dateValue" [error]="[] | tuiFieldError | async" />
+
+          <fieldset>
+            <div class="stack">
+              <tui-textfield tuiChevron [tuiTextfieldCleaner]="false">
+                <label tuiLabel>Choose a priority</label>
+
+                <input formControlName="priorityValue" tuiSelect />
+
+                <tui-data-list-wrapper *tuiTextfieldDropdown new [items]="prioritiesList" />
+              </tui-textfield>
+
+              <tui-error formControlName="priorityValue" [error]="[] | tuiFieldError | async" />
+            </div>
+            <div class="stack">
+              <tui-textfield tuiChevron [tuiTextfieldCleaner]="false">
+                <label tuiLabel>Repeat every</label>
+
+                <input formControlName="repeatEveryValue" tuiSelect />
+
+                <tui-data-list-wrapper *tuiTextfieldDropdown new [items]="repeatEveryList" />
+              </tui-textfield>
+
+              <tui-error formControlName="repeatEveryValue" [error]="[] | tuiFieldError | async" />
+            </div>
+          </fieldset>
+
+
+
+          <fieldset *ngIf="isCustomRepeat" [style.margin-top]="'1rem'">
+            <div class="stack">
+              <tui-textfield tuiChevron [tuiTextfieldCleaner]="false">
+                <label tuiLabel>Choose a number</label>
+                <input formControlName="repeatCustomNumber" tuiTextfield type="number" />
+                <tui-data-list-wrapper *tuiTextfieldDropdown new [items]="repeatEveryList" />
+              </tui-textfield>
+              <tui-error formControlName="repeatCustomNumber" [error]="[] | tuiFieldError | async" />
+            </div>
+            <div class="stack">
+              <tui-textfield tuiChevron [tuiTextfieldCleaner]="false">
+                <label tuiLabel>Choose a unit</label>
+                <input formControlName="repeatCustomUnit" tuiSelect />
+                <tui-data-list-wrapper *tuiTextfieldDropdown new [items]="repeatUnitList" />
+              </tui-textfield>
+              <tui-error formControlName="repeatCustomUnit" [error]="[] | tuiFieldError | async" />
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <div class="stack">
+       
+            <label tuiLabel>
+                  Task Type
+                <tui-textfield
+                    multi
+                    tuiChevron
+                    [stringify]="objectStringify"
+                >
+                    <input
+                        tuiInputChip
+                        tuiSelectLike
+                        [placeholder]="objects.length ? '' : 'Select task types'"
+                        [(ngModel)]="objects"
+                        [ngModelOptions]="{standalone: true}"
+                    />
+                    <tui-input-chip *tuiItem />
+                    <tui-data-list *tuiTextfieldDropdown>
+                        <button
+                            *ngFor="let taskType of taskTypes | tuiFilterByInput | tuiHideSelected"
+                            new
+                            tuiOption
+                            [value]="taskType"
+                        >
+                            {{ taskType.name }}
+                        </button>
+                    </tui-data-list>
+                </tui-textfield>
+            </label>
+            </div>
+            <div class="stack">
+              <tui-textfield>
+                <label tuiLabel>Total Cycles</label>
+                <input formControlName="totalCyclesValue" placeholder="1" tuiTextfield />
+              </tui-textfield>
+              <tui-error formControlName="totalCyclesValue" [error]="[] | tuiFieldError | async" />
+            </div>
+
+          </fieldset>
+
+
+
+
+
+
+          <fieldset>
+            <div class="stack">
+              <tui-textfield tuiChevron [tuiTextfieldCleaner]="false">
+                <label tuiLabel>Assignees</label>
+                <input formControlName="assigneesValue" tuiSelect />
+                <tui-data-list-wrapper *tuiTextfieldDropdown new [items]="assigneesList" />
+              </tui-textfield>
+              <tui-error formControlName="assigneesValue" [error]="[] | tuiFieldError | async" />
+            </div>
+            <div class="stack">
+              <tui-textfield tuiChevron [tuiTextfieldCleaner]="false">
+                <label tuiLabel>Managers (optional)</label>
+                <input formControlName="managersValue" tuiSelect />
+                <tui-data-list-wrapper *tuiTextfieldDropdown new [items]="managersList" />
+              </tui-textfield>
+              <tui-error formControlName="managersValue" [error]="[] | tuiFieldError | async" />
+            </div>
+          </fieldset>
+          <footer>
+            <button appearance="flat" tuiButton type="button">
+              Cancel
+            </button>
+            <button tuiButton type="submit">
+              Submit
+            </button>
+          </footer>
+        </form>
+
+      </div>
+
+      <div *ngIf="activeItemIndex === 1" class="tab-panel">
+        <h3>Favorite Content</h3>
+        <p>This is the Favorite tab content.</p>
+      </div>
+
+      <div *ngIf="activeItemIndex === 4" class="tab-panel">
+        <h3>Trash Content</h3>
+        <p>This is the Trash tab content.</p>
+      </div>
+    </div>
+  </div>
+</div>

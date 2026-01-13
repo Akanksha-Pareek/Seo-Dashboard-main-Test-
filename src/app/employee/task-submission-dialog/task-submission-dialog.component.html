@@ -1,0 +1,355 @@
+<div>
+  <header tuiHeader>
+    <h2 tuiTitle size="m">Submit Task</h2>
+    <button tuiButton appearance="flat" icon="@tui.x" (click)="close()" type="button"></button>
+  </header>
+
+  <div>
+    <div [style.margin-bottom.rem]="1.5" [style.margin-top.rem]="1.5" [style.background]="'var(--tui-base-02)'" [style.border-radius]="'var(--tui-radius-m)'">
+      <h3 tuiTitle size="s">{{ task.taskName }}</h3>
+      <p class="tui-text_body-m-2 tui-space_top-2">{{ task.description || 'No description available' }}</p>
+      <div [style.display]="'flex'" [style.gap.rem]="1" [style.margin-top.rem]="0.75" [style.flex-wrap]="'wrap'">
+        <span [style.display]="'flex'" [style.align-items]="'center'" [style.gap.rem]="0.5" class="tui-text_body-s-2">
+          <tui-icon icon="@tui.calendar"></tui-icon>
+          Due: {{ task.dueDate | date: 'short' }}
+        </span>
+        <span [style.display]="'flex'" [style.align-items]="'center'" [style.gap.rem]="0.5" class="tui-text_body-s-2">
+          <tui-icon icon="@tui.flag"></tui-icon>
+          Priority: {{ task.priority }}
+        </span>
+      </div>
+    </div>
+
+    <form tuiForm="m" [formGroup]="taskSubmissionForm" [style.display]="'flex'" [style.flex-direction]="'column'" [style.gap.rem]="1">
+      <tui-textfield>
+        <label tuiLabel>Submission Note *</label>
+        <textarea
+          formControlName="note"
+          tuiTextarea
+          placeholder="Describe what you've completed, any challenges faced, or additional notes..."
+          [min]="3"
+          [max]="10"
+        ></textarea>
+        <tui-error formControlName="note" [error]="[] | tuiFieldError | async"></tui-error>
+      </tui-textfield>
+
+      <!-- URL Submission -->
+      <tui-textfield *ngIf="isUrlSubmission">
+        <label tuiLabel>Submitted URL(s) *</label>
+        <input
+          formControlName="url"
+          tuiTextfield
+          placeholder="https://example.com/submitted-url or multiple URLs separated by commas"
+          type="url"
+        />
+        <tui-error formControlName="url" [error]="[] | tuiFieldError | async"></tui-error>
+        <div class="tui-text_body-xs-2 tui-space_top-2">Enter the URL(s) you submitted. For multiple URLs, separate them with commas.</div>
+      </tui-textfield>
+
+      <!-- Image Submission -->
+      <div *ngIf="isImageSubmission" [style.display]="'flex'" [style.flex-direction]="'column'" [style.gap.rem]="1">
+        <label tuiLabel class="tui-text_body-m-2">Upload Image(s) or Provide URL(s) *</label>
+        
+        <!-- File Upload Option -->
+        <div [style.margin-bottom.rem]="0.5">
+          <label tuiInputFiles>
+            <input
+              accept="image/*"
+              tuiInputFiles
+              [formControl]="imageFileControl"
+              multiple
+            />
+            <ng-template let-dragged>
+              <div *ngIf="dragged; else baseImage" class="upload-content">
+                <tui-avatar appearance="secondary" src="@tui.droplet" />
+                <div>
+                  Drop image(s) here!
+                  <br />
+                  <br />
+                </div>
+              </div>
+              <ng-template #baseImage>
+                <div class="upload-content">
+                  <tui-avatar appearance="secondary" src="@tui.cloud-upload" />
+                  <div>
+                    Drag and drop image(s) here or
+                    <a tuiLink>click to upload</a>
+                  </div>
+                </div>
+              </ng-template>
+            </ng-template>
+          </label>
+          
+          <tui-files class="tui-space_top-2">
+            <tui-file 
+              *ngIf="loadedImageFiles$ | async as file" 
+              [file]="file" 
+              [leftContent]="loadingContent"
+              (remove)="removeImageFile()"
+            >
+              <span class="tui-text_body-s-2">Processing image...</span>
+            </tui-file>
+            <tui-file 
+              *ngIf="imageFileControl.value && !(loadedImageFiles$ | async)" 
+              [file]="imageFileControl.value" 
+              (remove)="removeImageFile()"
+            >
+              <span class="tui-text_body-s-2">{{ imageFileControl.value?.name || 'Image file' }}</span>
+            </tui-file>
+          </tui-files>
+          
+          <ng-template #loadingContent>
+            <tui-icon icon="@tui.clock" />
+          </ng-template>
+        </div>
+        
+        <!-- OR Divider -->
+        <div *ngIf="imageFileControl.value" [style.display]="'flex'" [style.align-items]="'center'" [style.text-align]="'center'" [style.margin]="'0.5rem 0'">
+          <span [style.flex]="1" [style.border-bottom]="'1px solid var(--tui-base-03)'"></span>
+          <span [style.padding]="'0 1rem'" class="tui-text_body-s-2">OR</span>
+          <span [style.flex]="1" [style.border-bottom]="'1px solid var(--tui-base-03)'"></span>
+        </div>
+        
+        <!-- URL Input Option -->
+        <tui-textfield>
+          <label tuiLabel>Image URL(s) (if not uploading file)</label>
+          <input
+            formControlName="imageUrl"
+            tuiTextfield
+            placeholder="https://example.com/image.jpg or multiple URLs separated by commas"
+            type="url"
+          />
+          <tui-error formControlName="imageUrl" [error]="[] | tuiFieldError | async"></tui-error>
+        </tui-textfield>
+        
+        <div class="tui-text_body-xs-2 tui-space_top-2">Upload image file(s) or provide URL(s). At least one is required.</div>
+        <tui-error [formControl]="imageFileControl" [error]="[] | tuiFieldError | async"></tui-error>
+      </div>
+
+      <!-- Document Submission -->
+      <div *ngIf="isDocumentSubmission" [style.display]="'flex'" [style.flex-direction]="'column'" [style.gap.rem]="1">
+        <label tuiLabel class="tui-text_body-m-2">Upload Document or Provide URL *</label>
+        
+        <!-- File Upload Option -->
+        <div [style.margin-bottom.rem]="0.5">
+          <label tuiInputFiles>
+            <input
+              accept=".pdf,.doc,.docx,.txt,.xls,.xlsx"
+              tuiInputFiles
+              [formControl]="documentFileControl"
+            />
+            <ng-template let-dragged>
+              <div *ngIf="dragged; else baseDocument" class="upload-content">
+                <tui-avatar appearance="secondary" src="@tui.droplet" />
+                <div>
+                  Drop document here!
+                  <br />
+                  <br />
+                </div>
+              </div>
+              <ng-template #baseDocument>
+                <div class="upload-content">
+                  <tui-avatar appearance="secondary" src="@tui.cloud-upload" />
+                  <div>
+                    Drag and drop document here or
+                    <a tuiLink>click to upload</a>
+                  </div>
+                </div>
+              </ng-template>
+            </ng-template>
+          </label>
+          
+          <tui-files class="tui-space_top-2">
+            <tui-file 
+              *ngIf="loadedDocumentFiles$ | async as file" 
+              [file]="file" 
+              [leftContent]="loadingContent"
+              (remove)="removeDocumentFile()"
+            >
+              <span class="tui-text_body-s-2">Processing document...</span>
+            </tui-file>
+            <tui-file 
+              *ngIf="documentFileControl.value && !(loadedDocumentFiles$ | async)" 
+              [file]="documentFileControl.value" 
+              (remove)="removeDocumentFile()"
+            >
+              <span class="tui-text_body-s-2">{{ documentFileControl.value?.name || 'Document file' }}</span>
+            </tui-file>
+          </tui-files>
+          
+          <ng-template #loadingContent>
+            <tui-icon icon="@tui.clock" />
+          </ng-template>
+        </div>
+        
+        <!-- OR Divider -->
+        <div *ngIf="documentFileControl.value" [style.display]="'flex'" [style.align-items]="'center'" [style.text-align]="'center'" [style.margin]="'0.5rem 0'">
+          <span [style.flex]="1" [style.border-bottom]="'1px solid var(--tui-base-03)'"></span>
+          <span [style.padding]="'0 1rem'" class="tui-text_body-s-2">OR</span>
+          <span [style.flex]="1" [style.border-bottom]="'1px solid var(--tui-base-03)'"></span>
+        </div>
+        
+        <!-- URL Input Option -->
+        <tui-textfield>
+          <label tuiLabel>Document URL (if not uploading file)</label>
+          <input
+            formControlName="documentUrl"
+            tuiTextfield
+            placeholder="https://example.com/document.pdf"
+            type="url"
+          />
+          <tui-error formControlName="documentUrl" [error]="[] | tuiFieldError | async"></tui-error>
+        </tui-textfield>
+        
+        <div class="tui-text_body-xs-2 tui-space_top-2">Upload document file or provide URL. At least one is required.</div>
+        <tui-error [formControl]="documentFileControl" [error]="[] | tuiFieldError | async"></tui-error>
+      </div>
+
+      <!-- Text Submission -->
+      <tui-textfield *ngIf="isTextSubmission">
+        <label tuiLabel>Text Content URL (Optional)</label>
+        <input
+          formControlName="url"
+          tuiTextfield
+          placeholder="https://example.com/text-content or paste the text content in notes"
+          type="url"
+        />
+        <tui-error formControlName="url" [error]="[] | tuiFieldError | async"></tui-error>
+        <div class="tui-text_body-xs-2 tui-space_top-2">If the text content is published online, provide the URL. Otherwise, include the content in the submission note above.</div>
+      </tui-textfield>
+
+      <!-- Video Submission -->
+      <div *ngIf="isVideoSubmission" [style.display]="'flex'" [style.flex-direction]="'column'" [style.gap.rem]="1">
+        <label tuiLabel class="tui-text_body-m-2">Upload Video or Provide URL *</label>
+        
+        <!-- File Upload Option -->
+        <div [style.margin-bottom.rem]="0.5">
+          <label tuiInputFiles>
+            <input
+              accept="video/*"
+              tuiInputFiles
+              [formControl]="videoFileControl"
+            />
+            <ng-template let-dragged>
+              <div *ngIf="dragged; else baseVideo" class="upload-content">
+                <tui-avatar appearance="secondary" src="@tui.droplet" />
+                <div>
+                  Drop video here!
+                  <br />
+                  <br />
+                </div>
+              </div>
+              <ng-template #baseVideo>
+                <div class="upload-content">
+                  <tui-avatar appearance="secondary" src="@tui.cloud-upload" />
+                  <div>
+                    Drag and drop video here or
+                    <a tuiLink>click to upload</a>
+                  </div>
+                </div>
+              </ng-template>
+            </ng-template>
+          </label>
+          
+          <tui-files class="tui-space_top-2">
+            <tui-file 
+              *ngIf="loadedVideoFiles$ | async as file" 
+              [file]="file" 
+              [leftContent]="loadingContent"
+              (remove)="removeVideoFile()"
+            >
+              <span class="tui-text_body-s-2">Processing video...</span>
+            </tui-file>
+            <tui-file 
+              *ngIf="videoFileControl.value && !(loadedVideoFiles$ | async)" 
+              [file]="videoFileControl.value" 
+              (remove)="removeVideoFile()"
+            >
+              <span class="tui-text_body-s-2">{{ videoFileControl.value?.name || 'Video file' }}</span>
+            </tui-file>
+          </tui-files>
+          
+          <ng-template #loadingContent>
+            <tui-icon icon="@tui.clock" />
+          </ng-template>
+        </div>
+        
+        <!-- OR Divider -->
+        <div *ngIf="videoFileControl.value" [style.display]="'flex'" [style.align-items]="'center'" [style.text-align]="'center'" [style.margin]="'0.5rem 0'">
+          <span [style.flex]="1" [style.border-bottom]="'1px solid var(--tui-base-03)'"></span>
+          <span [style.padding]="'0 1rem'" class="tui-text_body-s-2">OR</span>
+          <span [style.flex]="1" [style.border-bottom]="'1px solid var(--tui-base-03)'"></span>
+        </div>
+        
+        <!-- URL Input Option -->
+        <tui-textfield>
+          <label tuiLabel>Video URL (if not uploading file)</label>
+          <input
+            formControlName="videoUrl"
+            tuiTextfield
+            placeholder="https://example.com/video.mp4 or YouTube/Vimeo link"
+            type="url"
+          />
+          <tui-error formControlName="videoUrl" [error]="[] | tuiFieldError | async"></tui-error>
+        </tui-textfield>
+        
+        <div class="tui-text_body-xs-2 tui-space_top-2">Upload video file or provide URL (YouTube, Vimeo, etc.). At least one is required.</div>
+        <tui-error [formControl]="videoFileControl" [error]="[] | tuiFieldError | async"></tui-error>
+      </div>
+
+      <!-- Social Media Submission -->
+      <tui-textfield *ngIf="isSocialMediaSubmission">
+        <label tuiLabel>Social Media Post URL *</label>
+        <input
+          formControlName="socialMediaUrl"
+          tuiTextfield
+          placeholder="https://twitter.com/... or https://facebook.com/... or https://linkedin.com/..."
+          type="url"
+        />
+        <tui-error formControlName="socialMediaUrl" [error]="[] | tuiFieldError | async"></tui-error>
+        <div class="tui-text_body-xs-2 tui-space_top-2">Enter the URL of your social media post (Twitter, Facebook, LinkedIn, Instagram, etc.).</div>
+      </tui-textfield>
+
+      <!-- Blog Submission -->
+      <tui-textfield *ngIf="isBlogSubmission">
+        <label tuiLabel>Blog Post URL *</label>
+        <input
+          formControlName="blogUrl"
+          tuiTextfield
+          placeholder="https://example.com/blog/post-title"
+          type="url"
+        />
+        <tui-error formControlName="blogUrl" [error]="[] | tuiFieldError | async"></tui-error>
+        <div class="tui-text_body-xs-2 tui-space_top-2">Enter the URL of the published blog post.</div>
+      </tui-textfield>
+
+      <!-- General/Other Tasks -->
+      <tui-textfield *ngIf="!isUrlSubmission && !isImageSubmission && !isDocumentSubmission && !isTextSubmission && !isVideoSubmission && !isSocialMediaSubmission && !isBlogSubmission">
+        <label tuiLabel>Work Link (Optional)</label>
+        <input
+          formControlName="link"
+          tuiTextfield
+          placeholder="https://example.com/work-link"
+          type="url"
+        />
+        <tui-error formControlName="link" [error]="[] | tuiFieldError | async"></tui-error>
+      </tui-textfield>
+
+      <div [style.display]="'flex'" [style.justify-content]="'flex-end'" [style.gap.rem]="0.75" [style.margin-top.rem]="1">
+        <button tuiButton appearance="secondary" (click)="close()" type="button">
+          Cancel
+        </button>
+        <button
+          tuiButton
+          appearance="primary"
+          (click)="submit()"
+          [disabled]="!isFormValid"
+          type="button"
+        >
+          Submit Task
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+

@@ -1,0 +1,114 @@
+.table-filters {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: var(--tui-base-01);
+  border-radius: 0.5rem;
+}
+
+.table-filters fieldset {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.table-filters fieldset:first-of-type {
+  margin-bottom: 1rem;
+}
+
+.table-filters hr {
+  margin: 0.5rem 0;
+  border: none;
+  border-top: 1px solid var(--tui-base-03);
+}
+
+[_nghost-ng-c1029334069] {
+  border-bottom: 1px solid var(--tui-border-normal);
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+}
+
+[_nghost-ng-c4079261847] {
+  border-bottom: 1px solid var(--tui-border-normal);
+  border-left: 0;
+  border-right: 0;
+}
+.table-container{
+  padding: 0 !important;
+}
+table {
+  width: 100%;
+}
+
+caption[tuiCaption] {
+  padding: 8px;
+}
+
+thead {
+  // position: sticky;
+  top: 100px;
+  z-index: 1;
+  background: var(--tui-theme-colorh);
+}
+
+th {
+  position: relative;
+  z-index: 1;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-top: 1px solid var(--tui-border-normal) !important;
+  border-bottom: 1px solid var(--tui-border-normal) !important;
+}
+
+.checkbox-column,
+.checkbox-cell {
+  width: 50px;
+}
+
+.row-number-column,
+.row-number-cell {
+  width: 40px;
+  text-align: center;
+}
+
+.actions-column,
+.actions-cell {
+  width: 100px;
+  text-align: right;
+}
+
+.actions-cell > div {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.table-row {
+  cursor: pointer;
+  
+  &:hover {
+    background-color: var(--tui-base-02);
+  }
+}
+
+::ng-deep .destructive {
+  color: var(--tui-status-negative) !important;
+}
+
+::ng-deep button.destructive,
+::ng-deep tui-option.destructive,
+::ng-deep [tuiOption].destructive {
+  color: var(--tui-status-negative) !important;
+}
+
+::ng-deep tui-data-list button.destructive,
+::ng-deep tui-data-list [tuiOption].destructive {
+  color: var(--tui-status-negative) !important;
+}
+
+:host ::ng-deep .destructive {
+  color: var(--tui-status-negative) !important;
+}

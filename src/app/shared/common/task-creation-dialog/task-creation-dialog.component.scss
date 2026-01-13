@@ -1,0 +1,16 @@
+form{
+ margin-top: 1.5rem;
+ footer{
+  margin-top: 1.5rem;
+ }	 
+}
+ .stack {
+   display: flex;
+   gap: inherit;
+   flex-direction: column;
+ }
+ 
+ .ticks-labels {
+     color: var(--tui-text-secondary);
+   margin-block-start: -1rem;
+ }

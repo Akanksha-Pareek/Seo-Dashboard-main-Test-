@@ -1,0 +1,90 @@
+<div class="home-container tui-space_top-5">
+    <div class="header-section">
+        <h1 class="tui-text_h3">My Daily Tasks</h1>
+        <p class="tui-text_body-m tui-text_secondary">View and submit reports for tasks assigned to you.</p>
+    </div>
+
+    <div class="tasks-grid tui-space_top-4" *ngIf="tasks$ | async as tasks">
+        <div *ngIf="tasks.length === 0" class="no-tasks">
+            <tui-icon icon="@tui.clipboard-list" class="empty-icon"></tui-icon>
+            <p class="tui-text_body-l">No tasks assigned yet.</p>
+            <p class="tui-text_body-s tui-text_secondary">Relax! You're all caught up.</p>
+        </div>
+
+        <div class="task-card" *ngFor="let task of tasks">
+            <div class="task-header">
+                <div class="task-title-group">
+                    <h3 class="tui-text_body-l-2">{{ task.taskName }}</h3>
+                    <tui-badge [appearance]="getStatusColor(task.status)" class="status-badge">
+                        {{ task.status.replace('_', ' ') }}
+                    </tui-badge>
+                </div>
+                <span class="tui-text_body-s tui-text_secondary">Due: {{ task.dueDate | date }}</span>
+            </div>
+
+            <p class="task-desc tui-text_body-m">{{ task.description || 'No description provided.' }}</p>
+
+            <div class="task-meta tui-space_top-3">
+                <div class="priority">
+                    <tui-badge [appearance]="getPriorityStatus(task.priority)">
+                        {{ task.priority || 'Normal' }}
+                    </tui-badge>
+                </div>
+            </div>
+
+            <div class="task-actions tui-space_top-4">
+                <ng-container *ngIf="task.status !== 'COMPLETED'; else completedView">
+                    <button tuiButton appearance="primary" size="m" icon="tuiIconCheckCircle"
+                        (click)="openSubmitDialog(task, submitDialog)">
+                        Submit Report
+                    </button>
+                </ng-container>
+                <ng-template #completedView>
+                    <div class="completed-info">
+                        <tui-icon icon="@tui.check-circle" class="success-icon"></tui-icon>
+                        <span class="tui-text_body-s-2">Submitted on {{ task.submission?.date | date:'medium' }}</span>
+                    </div>
+                </ng-template>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #submitDialog let-observer>
+    <header tuiHeader>
+        <h2 tuiTitle>
+            Submit Daily Report
+            <span tuiSubtitle>Providing detailed reports helps in tracking progress accurately.</span>
+        </h2>
+    </header>
+
+    <form [formGroup]="submitForm" (ngSubmit)="submitTask(observer)">
+        <div class="tui-form__row tui-form__row_multi">
+            <tui-textfield>
+                <label tuiLabel>Work Summary / Notes</label>
+                <textarea tuiTextarea formControlName="note" [maxLength]="500" style="min-height: 8rem;"></textarea>
+            </tui-textfield>
+            <div class="tui-form__field-note">
+                <span *ngIf="submitForm.get('note')?.value?.length as len; else zero">{{ len }}</span>
+                <ng-template #zero>0</ng-template> / 500 characters
+            </div>
+            <tui-error formControlName="note" [error]="[] | tuiFieldError | async"></tui-error>
+        </div>
+
+        <div class="tui-form__row tui-space_top-4">
+            <tui-textfield iconStart="@tui.link">
+                <label tuiLabel>Proof of Work Link</label>
+                <input tuiTextfield formControlName="link" placeholder="https://..." />
+            </tui-textfield>
+        </div>
+
+        <div class="tui-form__buttons tui-form__buttons_align_end tui-space_top-6">
+            <button tuiButton type="button" appearance="flat" (click)="observer.complete()" size="m">
+                Cancel
+            </button>
+            <button tuiButton type="submit" appearance="primary" [disabled]="submitForm.invalid" size="m">
+                Submit Report
+            </button>
+        </div>
+    </form>
+</ng-template>

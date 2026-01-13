@@ -1,0 +1,68 @@
+.time-tracking {
+  padding: 2rem;
+
+  .time-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+
+  .time-summary {
+    margin-bottom: 2rem;
+
+    .summary-card {
+      padding: 2rem;
+      text-align: center;
+
+      h2 {
+        margin: 0 0 1rem 0;
+        color: var(--tui-text-02);
+      }
+
+      .total-time {
+        font-size: 3rem;
+        font-weight: 600;
+        color: #dd3333;
+      }
+    }
+  }
+
+  .time-entries {
+    h2 {
+      margin-bottom: 1rem;
+    }
+
+    .entries-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+
+      .entry-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem;
+
+        .entry-info {
+          h3 {
+            margin: 0 0 0.5rem 0;
+          }
+
+          p {
+            margin: 0;
+            color: var(--tui-text-02);
+            font-size: 0.875rem;
+          }
+        }
+
+        .entry-time {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+        }
+      }
+    }
+  }
+}
+

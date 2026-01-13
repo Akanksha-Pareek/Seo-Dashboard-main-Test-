@@ -1,0 +1,147 @@
+<div class="table-data">
+  <div class="table-header" *ngIf="showHeader">
+    <h2 tuiTitle *ngIf="title">{{ title }}</h2>
+  </div>
+
+  <!-- Table Filters Component -->
+  <app-table-filters
+    *ngIf="showFilters && searchable"
+    [statusOptions]="statusOptions"
+    [planTypeOptions]="planTypeOptions"
+    [showDatePicker]="showDatePicker"
+    (filterChange)="onFilterChange($event)"
+    (apply)="onFilterChange(currentFilterValues)"
+  ></app-table-filters>
+
+  <div tuiCardLarge class="table-container">
+    <div class="table-wrapper">
+      <table tuiTable size="s" [(ngModel)]="selected" class="data-table">
+        <thead>
+          <tr>
+            <th tuiTh *ngIf="showRowNumbers" class="row-number-column">
+              <div [tuiCell]="size">
+                <input *ngIf="showCheckboxes" tuiCheckbox tuiCheckboxTable type="checkbox" size="s" />
+                <span tuiTitle>#</span>
+              </div>
+            </th>
+            <ng-container *ngFor="let column of columns; let i = index">
+              <th tuiTh [style.width]="column.width">
+                <div [tuiCell]="size" class="th-content">
+                  <span tuiTitle>{{ column.label }}</span>
+                  <div class="th-actions">
+                    <button *ngIf="column.dropdown" tuiButton appearance="action" size="s" iconStart="@tui.chevron-down"
+                      tuiDropdownOpen type="button" [tuiDropdown]="getDropdownTemplate(i)"
+                      (click)="$event.stopPropagation()" class="dropdown-trigger">
+                    </button>
+                  </div>
+                </div>
+                <ng-template *ngIf="column.dropdown" #dropdownTemplate let-close>
+                  <tui-data-list size="s" tuiDataListDropdownManager>
+                    <button *ngFor="let item of column.dropdown.items" tuiOption type="button"
+                      (click)="item.action(); close()">
+                      {{ item.label }}
+                    </button>
+                  </tui-data-list>
+                </ng-template>
+              </th>
+            </ng-container>
+            <th tuiTh class="actions-column">
+              <div [tuiCell]="size">
+                <span tuiTitle></span>
+              </div>
+            </th>
+          </tr>
+        </thead>
+        <tbody tuiTbody>
+          <tr *ngFor="let row of paginatedData; let i = index" (click)="onRowClick(row)" class="table-row">
+            <td tuiTd *ngIf="showRowNumbers" class="row-number-cell">
+              <div [tuiCell]="size">
+                <input *ngIf="showCheckboxes" tuiCheckbox type="checkbox" [size]="size === 'l' ? 'm' : 's'"
+                  [tuiCheckboxRow]="row" (click)="$event.stopPropagation()" />
+                <span tuiTitle>{{ getRowNumber(i) }}</span>
+              </div>
+            </td>
+            <td tuiTd *ngFor="let column of columns" [class]="'cell-' + (column.type || 'text')">
+              <div [tuiCell]="size">
+                <ng-container [ngSwitch]="column.type">
+                  <!-- Status type with tuiStatus -->
+                  <span *ngSwitchCase="'status'" [tuiStatus]="getStatusCssVariable(getCellValue(row, column))">
+                    {{ getCellValue(row, column) }}
+                  </span>
+
+                  <!-- Badge type -->
+                  <tui-badge *ngSwitchCase="'badge'" size="s" [appearance]="getBadgeAppearance(column)">
+                    {{ getCellValue(row, column) }}
+                  </tui-badge>
+
+                  <!-- Chip type -->
+                  <tui-chip *ngSwitchCase="'chip'" [appearance]="getChipAppearance(getCellValue(row, column))">
+                    {{ getCellValue(row, column) }}
+                  </tui-chip>
+
+                  <!-- Avatar type -->
+                  <tui-avatar *ngSwitchCase="'avatar'" size="s">
+                    {{ getCellValue(row, column) }}
+                  </tui-avatar>
+
+                  <!-- Date type -->
+                  <span *ngSwitchCase="'date'" class="date-cell">
+                    {{ getCellValue(row, column) | customDate }}
+                  </span>
+
+                  <!-- Number type -->
+                  <span *ngSwitchCase="'number'" class="number-cell">
+                    {{ getCellValue(row, column) | number }}
+                  </span>
+
+                  <!-- Custom template -->
+                  <ng-container *ngSwitchCase="'custom'">
+                    <ng-container
+                      *ngTemplateOutlet="customCellTemplate; context: { $implicit: row, column: column }"></ng-container>
+                  </ng-container>
+
+                  <!-- Default text type -->
+                  <span *ngSwitchDefault tuiTitle>{{ getCellValue(row, column) }}</span>
+                </ng-container>
+              </div>
+            </td>
+            <td tuiTd class="actions-cell" (click)="$event.stopPropagation()">
+              <div [tuiCell]="size">
+                <button *ngIf="contextMenuActions.length > 0" tuiButton appearance="action"
+                  iconStart="@tui.ellipsis-vertical" size="s" type="button" [tuiDropdown]="contextMenu"
+                  tuiDropdownOpen></button>
+                <ng-template #contextMenu let-close>
+                  <tui-data-list tuiDataListDropdownManager [size]="size">
+                    <button *ngFor="let action of contextMenuActions" tuiOption type="button"
+                      [class.destructive]="action.appearance === 'destructive'"
+                      [style.color]="action.appearance === 'destructive' ? 'var(--tui-status-negative)' : ''"
+                      (click)="onContextMenuAction(action, row, $event); close()">
+                      {{ action.label }}
+                    </button>
+                  </tui-data-list>
+                </ng-template>
+              </div>
+            </td>
+          </tr>
+          <tr *ngIf="!hasData || paginatedData.length === 0" class="empty-row">
+            <td tuiTd [attr.colspan]="columns.length + (showRowNumbers ? 1 : 0) + 1" class="empty-cell">
+              <div class="empty-state">
+                <tui-icon icon="@tui.info" class="empty-icon"></tui-icon>
+                <p>{{ currentFilterValues.search ? 'No results found' : 'No data available' }}</p>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Taiga UI Pagination -->
+    <tui-table-pagination
+      *ngIf="pagination && filteredData.length > 0"
+      [total]="filteredData.length"
+      [size]="pageSize"
+      [page]="currentPage"
+      (paginationChange)="onPaginationChange($event)"
+    ></tui-table-pagination>
+  </div>
+</div>

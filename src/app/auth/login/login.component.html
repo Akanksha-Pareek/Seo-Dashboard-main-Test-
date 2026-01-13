@@ -1,0 +1,64 @@
+<div class="login-wrapper">
+  <!-- Left Side: Branding -->
+  <div class="brand-section">
+    <div class="brand-content">
+      <h1 class="tui-text_h1 tui-space_bottom-4">SEO Dashboard</h1>
+      <p class="tui-text_body-l">Analyze, Optimize, and Dominate your search presence with our advanced analytics
+        platform.</p>
+    </div>
+  </div>
+
+  <!-- Right Side: Login Form -->
+  <div class="form-section">
+    <div class="login-card">
+      <div class="welcome-text tui-space_bottom-6">
+        <h2 class="tui-text_h2">Welcome Back</h2>
+        <p class="tui-text_body-m tui-text_secondary">Please sign in to continue to your dashboard.</p>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div class="tui-form__row">
+          <tui-textfield iconStart="@tui.mail" tuiTextfieldSize="l">
+            <label tuiLabel>Email</label>
+            <input tuiTextfield formControlName="email" placeholder="name@company.com" />
+          </tui-textfield>
+          <tui-error formControlName="email" [error]="[] | tuiFieldError | async"></tui-error>
+        </div>
+
+        <div class="tui-form__row">
+          <tui-textfield iconStart="@tui.lock" tuiTextfieldSize="l">
+            <label tuiLabel>Password</label>
+            <input tuiTextfield [type]="passwordVisible ? 'text' : 'password'" formControlName="password"
+              placeholder="Enter your password" />
+            <tui-icon [icon]="passwordVisible ? '@tui.eye-off' : '@tui.eye'" (click)="togglePasswordVisibility()"
+              style="cursor: pointer" />
+          </tui-textfield>
+          <tui-error formControlName="password" [error]="[] | tuiFieldError | async"></tui-error>
+        </div>
+
+        <div *ngIf="error" class="tui-space_top-3">
+          <tui-notification status="error" icon="@tui.circle-alert">
+            {{ error }}
+          </tui-notification>
+        </div>
+
+        <button tuiButton type="submit" appearance="primary" size="l" class="submit-btn tui-space_top-4"
+          [disabled]="loginForm.invalid || loading">
+          {{ loading ? 'Signing In...' : 'Sign In' }}
+        </button>
+      </form>
+
+      <div class="demo-credentials tui-space_top-6">
+        <tui-notification status="info" icon="@tui.info">
+          <div class="tui-text_body-s-2 tui-space_bottom-2">Demo Credentials:</div>
+          <ul class="tui-list tui-list_small">
+            <li class="tui-list__item">Super Admin: <strong>admin@test.com</strong></li>
+            <li class="tui-list__item">Manager: <strong>manager@test.com</strong></li>
+            <li class="tui-list__item">Client: <strong>client@test.com</strong></li>
+            <li class="tui-list__item">Employee: <strong>employee@test.com</strong></li>
+          </ul>
+        </tui-notification>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,16 @@
+<div class="team-page">
+  <app-head [title]="'Team'" [subtitle]="rows.length + ' members • Sorted by latest • Updated ' + getLastUpdatedTime()">
+    <button button-slot tuiIconButton appearance="primary" iconStart="@tui.plus" size="m" (click)="createNewMember()"
+      *ngIf="canAddMember">
+      Add Team Member
+    </button>
+  </app-head>
+
+  <app-table-data [columns]="columns" [data]="teamMembers" [actions]="actions" [contextMenuActions]="contextMenuActions"
+    [showCheckboxes]="true" [showRowNumbers]="true" [showViewButton]="true" [searchable]="true" [pagination]="true"
+    [pageSize]="10" [title]="''" [showHeader]="false" [size]="'s'" (rowClick)="onRowClick($event)"></app-table-data>
+
+  <!-- Team Drawer Component -->
+  <app-team-drawer (teamMembersCreated)="onTeamMemberCreated($event)">
+  </app-team-drawer>
+</div>

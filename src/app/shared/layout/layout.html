@@ -1,0 +1,115 @@
+<header tuiNavigationHeader>
+    <button title="Menu" tuiIconButton tuiNavigationDrawer type="button" [(open)]="open">
+        <tui-data-list>
+            <div *ngFor="let group of drawer | keyvalue">
+                <div style="font-weight: 600; padding: 8px;">{{ group.key }}</div>
+                <button *ngFor="let item of group.value" tuiOption type="button" (click)="open = false">
+                    <img alt="icon" [src]="item.icon" />
+                    {{ item.name }}
+                </button>
+            </div>
+            <div>
+                <label tuiOption>
+                    <input size="s" tuiSwitch type="checkbox" [(ngModel)]="switch" />
+                    Dark mode
+                </label>
+            </div>
+        </tui-data-list>
+    </button>
+    <span tuiNavigationLogo>
+        <tui-icon src="@tui.layout-dashboard" />
+        <span tuiFade>SEO Dashboard</span>
+        <tui-badge appearance="accent" size="s">PRO</tui-badge>
+    </span>
+    <hr />
+
+    <div style="flex: 1"></div>
+    <button appearance="primary" iconStart="@tui.plus" tuiButton type="button" (click)="openTaskDialog()">
+        New Project
+    </button>
+    <button iconStart="@tui.bell" tuiIconButton type="button" appearance="flat">
+        Notifications
+        <tui-badge-notification />
+    </button>
+
+    <button appearance="icon" tuiIconButton type="button" [tuiDropdown]="userMenu" tuiDropdownOpen>
+        <tui-avatar [src]="(authService.currentUser$ | async)?.avatarUrl || ''" size="s">
+            {{ (authService.currentUser$ | async)?.name?.charAt(0) || 'U' }}
+        </tui-avatar>
+    </button>
+    <ng-template #userMenu let-close>
+        <tui-data-list tuiDataListDropdownManager>
+            <button tuiOption type="button" (click)="logout()">
+                <tui-icon src="@tui.log-out" class="tui-space_right-2" />
+                Logout
+            </button>
+        </tui-data-list>
+    </ng-template>
+</header>
+
+<div class="content-wrapper">
+    <aside [tuiNavigationAside]="expanded()">
+        <header>
+            <button iconStart="@tui.layout-dashboard" type="button" [tuiAsideItem]="hint">
+                <ng-container [ngTemplateOutlet]="hint" />
+                <ng-template #hint>
+                    <span tuiFade>SEO Dashboard</span>
+                </ng-template>
+            </button>
+        </header>
+
+        <a iconStart="@tui.folder" tuiAsideItem routerLink="/projects" routerLinkActive="active">
+            Projects
+        </a>
+
+        <tui-aside-group>
+            <button iconStart="@tui.activity" tuiAsideItem tuiChevron type="button">
+                Activity <ng-template>
+                    <button tuiAsideItem type="button" routerLink="/activity" [queryParams]="{type: 'on page'}"
+                        routerLinkActive="active">
+                        On Page
+                    </button>
+                    <button tuiAsideItem type="button" routerLink="/activity" [queryParams]="{type: 'off page'}"
+                        routerLinkActive="active">
+                        Off Page
+                    </button>
+                    <button tuiAsideItem type="button" routerLink="/activity" [queryParams]="{type: 'website'}"
+                        routerLinkActive="active">
+                        Website
+                    </button>
+                </ng-template>
+            </button>
+        </tui-aside-group>
+
+        <a *ngIf="canViewAdmin" iconStart="@tui.users" tuiAsideItem routerLink="/team" routerLinkActive="active">
+            Team
+        </a>
+        <a *ngIf="canViewAdmin" iconStart="@tui.chart-line" tuiAsideItem routerLink="/performance"
+            routerLinkActive="active">
+            Performance
+        </a>
+
+        <a *ngIf="canViewEmployee" iconStart="@tui.user" tuiAsideItem routerLink="/employee" routerLinkActive="active">
+            My Tasks
+        </a>
+        <a *ngIf="canViewEmployee" iconStart="@tui.chart-line" tuiAsideItem routerLink="/employee/performance" routerLinkActive="active">
+            My Performance
+        </a>
+
+        <div style="flex: 1"></div>
+        <hr />
+
+        <footer>
+            <button tuiAsideItem type="button" [iconStart]="expanded() ? '@tui.chevron-left' : '@tui.chevron-right'"
+                (click)="handleToggle()">
+                {{ expanded() ? 'Collapse' : 'Expand' }}
+            </button>
+        </footer>
+    </aside>
+
+    <main tuiNavigationMain>
+        <ng-content></ng-content>
+    </main>
+</div>
+
+<app-add-project-dialog></app-add-project-dialog>

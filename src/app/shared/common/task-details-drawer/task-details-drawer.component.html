@@ -1,0 +1,101 @@
+<tui-drawer *tuiPopup="open()">
+  <div class="tui-scrollbar">
+    <header tuiHeader>
+      <h3 tuiTitle>
+        {{ getHeaderTitle() }}
+        <span tuiSubtitle>
+          {{ getHeaderSubtitle() }}
+        </span>
+      </h3>
+      <div class="btn-group">
+        <button appearance="outline" iconStart="@tui.book-check" tuiButton size="s" type="button" (click)="openReviewDialog()">
+          Review
+        </button>
+        <button appearance="outline" iconStart="@tui.x" tuiButton size="s" type="button" class="delete-button">
+          Void Task
+        </button>
+        <button appearance="primary" iconStart="@tui.x" tuiIconButton type="button" (click)="closeDrawer()">
+          Close
+        </button>
+      </div>
+    </header>
+
+
+
+    <div *ngIf="taskData()">
+      <app-input-heading heading="Task Details"></app-input-heading>
+
+      <div class="col-12 full-width">
+        <div class="title">
+          Task Name
+        </div>
+        <div class="text-sm">{{ taskData()?.taskName || '-' }}</div>
+      </div>
+
+      <div class="grid">
+        <div class="col-6">
+          <div class="title">
+            Task Type
+          </div>
+          <div class="text-sm">{{ getTaskTypeDisplay() || '-' }}</div>
+        </div>
+        <div class="col-6">
+          <div class="title">
+            Task Status
+          </div>
+          <div class="text-sm">{{ taskData()?.status || 'In Progress' }}</div>
+        </div>
+        <div class="col-6" *ngIf="getSubmittedDate()">
+          <div class="title">
+            Task Due Date
+          </div>
+          <div class="text-sm">{{ getSubmittedDate() | customDate }}</div>
+        </div>
+        
+      </div>
+
+      <div class="grid task-details-grid">
+        <div class="col-6" *ngIf="taskData()?.assignName || taskData()?.username">
+          <div class="title">
+            Task Assignee
+          </div>
+          <div class="text-sm">{{ taskData()?.assignName || taskData()?.username || '-' }}</div>
+        </div>
+        <div class="col-6" *ngIf="taskData()?.referenceUrl">
+          <div class="title">
+            Reference URL
+          </div>
+          <div class="text-sm">
+            
+             <a [href]="formatUrl(taskData()?.referenceUrl)"
+            target="_blank"
+            rel="noopener noreferrer"
+                              class="url-link"
+                    (click)="$event.stopPropagation()"
+                                                        
+                   {{ taskData()?.referenceUrl }}></a>
+
+          </div>
+        </div>
+      </div>
+      
+      <div [style.margin-bottom.rem]=".5" [style.margin-top.rem]="1.5">
+        <app-input-heading heading="Task Description"></app-input-heading>
+      </div>
+      <div class="full-width">
+        <div class="text-sm">
+          {{ taskData()?.description || getDefaultDescription() }}
+        </div>
+      </div>
+
+      <div *ngIf="taskData()?.suggestions" [style.margin-bottom.rem]=".5" [style.margin-top.rem]="1.5">
+        <app-input-heading heading="Suggestions"></app-input-heading>
+      </div>
+      <div class="full-width" *ngIf="taskData()?.suggestions">
+        <div class="text-sm">
+          {{ taskData()?.suggestions }}
+        </div>
+      </div>
+    </div>
+  </div>
+</tui-drawer>

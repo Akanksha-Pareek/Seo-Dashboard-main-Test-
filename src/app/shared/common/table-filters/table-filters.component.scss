@@ -1,0 +1,52 @@
+.table-filters-wrapper {
+  display: block;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: var(--tui-base-01);
+  border-radius: 0.5rem;
+}
+
+.filters-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.filters-label {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--tui-text-01);
+  margin-right: 0.5rem;
+}
+
+.filter-field {
+  flex: 0 0 auto;
+  min-width: 120px;
+}
+
+.apply-button {
+  margin-left: auto;
+}
+
+.clear-button {
+  margin-left: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .filters-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-field {
+    width: 100%;
+  }
+
+  .apply-button,
+  .clear-button {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+

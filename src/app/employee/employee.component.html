@@ -1,0 +1,124 @@
+<div class="employee-page">
+  <app-head [title]="'Employee Dashboard'"
+    [subtitle]="'Manage Your Tasks & Track Performance • Updated ' + getLastUpdatedTime()">
+  </app-head>
+
+  <!-- My Tasks Tab -->
+  <div class="tasks-tab">
+    <!-- Statistics Cards -->
+    <div class="stats-section">
+      <div tuiCardLarge class="stat-card" data-card-color="info">
+        <div class="stat-content">
+          <div class="stat-icon" data-color="info">
+            <tui-icon icon="@tui.list"></tui-icon>
+          </div>
+          <div class="stat-info">
+            <div class="stat-value">{{ performance.totalTasks }}</div>
+            <div class="stat-label">Total Tasks</div>
+          </div>
+        </div>
+      </div>
+      <div tuiCardLarge class="stat-card" data-card-color="warning">
+        <div class="stat-content">
+          <div class="stat-icon" data-color="warning">
+            <tui-icon icon="@tui.clock"></tui-icon>
+          </div>
+          <div class="stat-info">
+            <div class="stat-value">{{ performance.pendingTasks }}</div>
+            <div class="stat-label">Pending</div>
+          </div>
+        </div>
+      </div>
+      <div tuiCardLarge class="stat-card" data-card-color="info">
+        <div class="stat-content">
+          <div class="stat-icon" data-color="info">
+            <tui-icon icon="@tui.play"></tui-icon>
+          </div>
+          <div class="stat-info">
+            <div class="stat-value">{{ performance.inProgressTasks }}</div>
+            <div class="stat-label">In Progress</div>
+          </div>
+        </div>
+      </div>
+      <div tuiCardLarge class="stat-card" data-card-color="success">
+        <div class="stat-content">
+          <div class="stat-icon" data-color="success">
+            <tui-icon icon="@tui.check"></tui-icon>
+          </div>
+          <div class="stat-info">
+            <div class="stat-value">{{ performance.completedTasks }}</div>
+            <div class="stat-label">Completed</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="filter-section">
+      <button
+        tuiButton
+        [appearance]="taskFilter === 'all' ? 'primary' : 'flat'"
+        size="s"
+        (click)="onFilterChange('all')"
+        type="button"
+      >
+        All ({{ myTasks.length }})
+      </button>
+      <button
+        tuiButton
+        [appearance]="taskFilter === 'pending' ? 'primary' : 'flat'"
+        size="s"
+        (click)="onFilterChange('pending')"
+        type="button"
+      >
+        Pending ({{ performance.pendingTasks }})
+      </button>
+      <button
+        tuiButton
+        [appearance]="taskFilter === 'in_progress' ? 'primary' : 'flat'"
+        size="s"
+        (click)="onFilterChange('in_progress')"
+        type="button"
+      >
+        In Progress ({{ performance.inProgressTasks }})
+      </button>
+      <button
+        tuiButton
+        [appearance]="taskFilter === 'completed' ? 'primary' : 'flat'"
+        size="s"
+        (click)="onFilterChange('completed')"
+        type="button"
+      >
+        Completed ({{ performance.completedTasks }})
+      </button>
+    </div>
+
+    <!-- Tasks Table -->
+    <div class="table-container">
+      <app-table-data
+        [columns]="taskColumns"
+        [data]="filteredTasks"
+        [actions]="taskActions"
+        [contextMenuActions]="contextMenuActions"
+        [showCheckboxes]="false"
+        [showRowNumbers]="true"
+        [showViewButton]="true"
+        [searchable]="true"
+        [pagination]="true"
+        [pageSize]="10"
+        [title]="''"
+        [showHeader]="true"
+        [size]="'s'"
+        [showFilters]="true"
+        [statusOptions]="statusOptions"
+        [planTypeOptions]="planTypeOptions"
+        [showDatePicker]="true"
+        (rowClick)="onRowClick($event)"
+      ></app-table-data>
+    </div>
+  </div>
+  
+  <!-- Task View Drawer -->
+  <app-task-view-drawer></app-task-view-drawer>
+</div>
+

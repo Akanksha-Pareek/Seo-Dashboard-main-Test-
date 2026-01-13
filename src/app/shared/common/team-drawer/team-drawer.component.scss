@@ -1,0 +1,173 @@
+[_nghost-ng-c1090869591] {
+  position: fixed;
+  border-radius: 0%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+
+  .col {
+    width: 100%;
+    max-width: 100%;
+    min-height: 60px;
+
+    .tui-textfield { 
+      width: 100%;
+      max-width: 100%;
+    }
+  }
+}
+
+[tuiAppearance][data-appearance=textfield] {
+  box-shadow: none;
+}
+
+ul {
+  margin-left: 1rem;
+  font: var(--tui-font-text-s);
+}
+
+p {
+  font: var(--tui-font-text-s);
+}
+
+.toggle-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+// Member section styles
+.member-section {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  border: 1px solid var(--tui-border-normal);
+  border-radius: 8px;
+  background-color: var(--tui-base-01);
+}
+
+.member-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
+  &:first-child {
+    border-bottom: none !important;
+  }
+
+  h4 {
+    margin: 0;
+    color: var(--tui-text-01);
+    font-weight: 600;
+  }
+}
+
+.member-divider {
+  height: 1px;
+  background-color: var(--tui-border-normal);
+  
+  &:last-child {
+    display: none !important;
+  }
+}
+
+:host ::ng-deep [tuiAppearance][data-appearance='textfield'] {
+  box-shadow: none !important;
+  height: 44px !important;
+}
+
+.flex-info {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: inherit;
+  border-bottom: 1px solid var(--tui-border-normal);
+  border-radius: 0;
+  padding-bottom: .7rem;
+}
+
+.flex-info:empty {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+// ===== Modules selection styles =====
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); // Maximum 3 items per row
+  gap: 1rem;
+  
+  // Responsive adjustments for smaller screens
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(2, 1fr); // 2 items per row on tablets
+  }
+  
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr; // 1 item per row on mobile
+  }
+}
+
+.flex {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.hide { display: none; }
+.hidden { display: none; }
+
+.card-container .flex-label {
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.card-container {
+  border: 1px solid var(--tui-border-normal);
+  overflow: hidden;
+  width: -webkit-fill-available;
+  border-radius: .75rem;
+  
+  .grid {
+    padding: 1rem;
+  }
+}
+
+.flex-label-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 95%;
+  padding: 1rem;
+  margin: 0rem 0px;
+  border-bottom: 1px solid var(--tui-border-normal);
+}
+
+.rotated { 
+  transform: rotate(180deg); 
+  transition: transform 0.3s ease; 
+}
+
+tui-icon { 
+  transition: transform 0.3s ease; 
+}
+
+.select-all-modules {
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--tui-border-normal);
+  width: 100%;
+  padding-bottom: 1rem;
+}
+
+.permissions-list-item {
+  border-top: 1px solid var(--tui-border-normal);
+  
+  &:first-child {
+    border-top: none;
+  }
+}
+

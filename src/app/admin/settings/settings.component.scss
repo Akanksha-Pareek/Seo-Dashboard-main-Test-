@@ -1,0 +1,61 @@
+.settings {
+  padding: 2rem;
+
+  .settings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+
+  .settings-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+
+    .settings-section {
+      padding: 2rem;
+
+      h2 {
+        margin: 0 0 1.5rem 0;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+
+        label {
+          display: block;
+          margin-bottom: 0.5rem;
+          font-weight: 500;
+        }
+      }
+
+      .setting-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--tui-base-03);
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        .setting-info {
+          flex: 1;
+
+          h3 {
+            margin: 0 0 0.25rem 0;
+          }
+
+          p {
+            margin: 0;
+            color: var(--tui-text-02);
+            font-size: 0.875rem;
+          }
+        }
+      }
+    }
+  }
+}
+

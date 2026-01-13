@@ -1,0 +1,32 @@
+<div class="timeline">
+  <div class="timeline-header">
+    <h1 tuiTitle>Timeline View</h1>
+  </div>
+
+  <div class="timeline-container">
+    <div class="timeline-sidebar">
+      <div class="task-list">
+        <div *ngFor="let task of tasks" class="task-row">
+          <tui-avatar>{{ task.assignee[0] }}</tui-avatar>
+          <div class="task-info">
+            <h4>{{ task.name }}</h4>
+            <span class="task-dates">{{ task.startDate }} - {{ task.endDate }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-chart">
+      <div class="timeline-header-row">
+        <div *ngFor="let week of weeks" class="week-header">{{ week }}</div>
+      </div>
+      <div class="timeline-bars">
+        <div *ngFor="let task of tasks" class="task-bar-row">
+          <div class="task-bar" [style.width.%]="task.progress" [style.background-color]="task.progress === 100 ? '#4caf50' : '#dd3333'">
+            <span>{{ task.name }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

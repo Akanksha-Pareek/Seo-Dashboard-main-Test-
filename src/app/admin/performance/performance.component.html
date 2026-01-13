@@ -1,0 +1,265 @@
+<div class="performance-page">
+  <app-head [title]="'Performance Dashboard'"
+    [subtitle]="'Employee & Project Performance Analytics • Updated ' + getLastUpdatedTime()">
+  </app-head>
+
+  <!-- Statistics Cards -->
+  <div class="stats-section" *ngIf="activeTabIndex === 0">
+    <div tuiCardLarge class="stat-card stat-card-hover" data-card-color="neutral">
+      <div class="stat-content">
+        <div class="stat-icon" data-color="primary">
+          <tui-icon icon="@tui.users"></tui-icon>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value">{{ getEmployeeStats().totalEmployees }}</div>
+          <div class="stat-label">Total Employees</div>
+          <div class="stat-subtitle">Active team members</div>
+        </div>
+      </div>
+    </div>
+    <div tuiCardLarge class="stat-card stat-card-hover" data-card-color="info">
+      <div class="stat-content">
+        <div class="stat-icon" data-color="info">
+          <tui-icon icon="@tui.check-circle"></tui-icon>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value">{{ getEmployeeStats().totalTasks }}</div>
+          <div class="stat-label">Total Tasks</div>
+          <div class="stat-subtitle">Across all employees</div>
+        </div>
+      </div>
+    </div>
+    <div tuiCardLarge class="stat-card stat-card-hover" data-card-color="success">
+      <div class="stat-content">
+        <div class="stat-icon" data-color="success">
+          <tui-icon icon="@tui.check"></tui-icon>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value">{{ getEmployeeStats().totalCompleted }}</div>
+          <div class="stat-label">Completed Tasks</div>
+          <div class="stat-subtitle">{{ getEmployeeStats().totalCompleted }} of {{ getEmployeeStats().totalTasks }} done
+          </div>
+        </div>
+      </div>
+      <!-- <div class="stat-progress">
+        <div class="progress-bar">
+          <div class="progress-fill progress-success"
+            [style.width.%]="(getEmployeeStats().totalCompleted / getEmployeeStats().totalTasks) * 100"></div>
+        </div>
+      </div> -->
+    </div>
+    <div tuiCardLarge class="stat-card stat-card-hover stat-card-highlight" data-card-color="info">
+      <div class="stat-content">
+        <div class="stat-icon" data-color="accent">
+          <tui-icon icon="@tui.arrow-up-right"></tui-icon>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value">{{ getEmployeeStats().avgCompletionRate }}%</div>
+          <div class="stat-label">Avg Completion Rate</div>
+          <div class="stat-subtitle">Team performance metric</div>
+        </div>
+      </div>
+      <!-- <div class="stat-progress">
+        <div class="progress-bar">
+          <div class="progress-fill progress-accent" [style.width.%]="getEmployeeStats().avgCompletionRate"></div>
+        </div>
+      </div> -->
+    </div>
+  </div>
+
+  <div class="stats-section" *ngIf="activeTabIndex === 1">
+    <div tuiCardLarge class="stat-card stat-card-hover" data-card-color="neutral">
+      <div class="stat-content">
+        <div class="stat-icon" data-color="primary">
+          <tui-icon icon="@tui.folder"></tui-icon>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value">{{ getProjectStats().totalProjects }}</div>
+          <div class="stat-label">Total Projects</div>
+          <div class="stat-subtitle">Active & completed</div>
+        </div>
+      </div>
+    </div>
+    <div tuiCardLarge class="stat-card stat-card-hover" data-card-color="info">
+      <div class="stat-content">
+        <div class="stat-icon" data-color="info">
+          <tui-icon icon="@tui.check-circle"></tui-icon>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value">{{ getProjectStats().totalTasks }}</div>
+          <div class="stat-label">Total Tasks</div>
+          <div class="stat-subtitle">Across all projects</div>
+        </div>
+      </div>
+    </div>
+    <div tuiCardLarge class="stat-card stat-card-hover" data-card-color="success">
+      <div class="stat-content">
+        <div class="stat-icon" data-color="success">
+          <tui-icon icon="@tui.check"></tui-icon>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value">{{ getProjectStats().totalCompleted }}</div>
+          <div class="stat-label">Completed Tasks</div>
+          <div class="stat-subtitle">{{ getProjectStats().totalCompleted }} of {{ getProjectStats().totalTasks }} done
+          </div>
+        </div>
+      </div>
+      <!-- <div class="stat-progress">
+        <div class="progress-bar">
+          <div class="progress-fill progress-success" [style.width.%]="(getProjectStats().totalCompleted / getProjectStats().totalTasks) * 100"></div>
+        </div>
+      </div> -->
+    </div>
+    <div tuiCardLarge class="stat-card stat-card-hover stat-card-highlight" data-card-color="info">
+      <div class="stat-content">
+        <div class="stat-icon" data-color="accent">
+          <tui-icon icon="@tui.arrow-up-right"></tui-icon>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value">{{ getProjectStats().avgCompletionRate }}%</div>
+          <div class="stat-label">Avg Completion Rate</div>
+          <div class="stat-subtitle">Overall project progress</div>
+        </div>
+      </div>
+      <!-- <div class="stat-progress">
+        <div class="progress-bar">
+          <div class="progress-fill progress-accent" [style.width.%]="getProjectStats().avgCompletionRate"></div>
+        </div>
+      </div> -->
+    </div>
+  </div>
+
+  <div class="stats-section" *ngIf="activeTabIndex === 2">
+    <div tuiCardLarge class="stat-card" data-card-color="info">
+      <div class="stat-content">
+        <div class="stat-icon" data-color="info">
+          <tui-icon icon="@tui.list"></tui-icon>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value">{{ getTaskStats().totalTasks }}</div>
+          <div class="stat-label">Total Tasks</div>
+        </div>
+      </div>
+    </div>
+    <div tuiCardLarge class="stat-card" data-card-color="success">
+      <div class="stat-content">
+        <div class="stat-icon" data-color="success">
+          <tui-icon icon="@tui.check"></tui-icon>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value">{{ getTaskStats().completedTasks }}</div>
+          <div class="stat-label">Completed</div>
+        </div>
+      </div>
+    </div>
+    <div tuiCardLarge class="stat-card" data-card-color="warning">
+      <div class="stat-content">
+        <div class="stat-icon" data-color="warning">
+          <tui-icon icon="@tui.clock"></tui-icon>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value">{{ getTaskStats().pendingTasks }}</div>
+          <div class="stat-label">Pending</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs-container">
+    <nav tuiTabs [(activeItemIndex)]="activeTabIndex">
+      <button *ngFor="let tab of tabs; let i = index" tuiTab type="button">
+        {{ tab }}
+      </button>
+    </nav>
+  </div>
+
+  <!-- Employee Performance Table -->
+  <div *ngIf="activeTabIndex === 0" class="table-container">
+    <app-table-data [columns]="employeeColumns" [data]="employeePerformance" [actions]="actions"
+      [contextMenuActions]="contextMenuActions" [showCheckboxes]="false" [showRowNumbers]="true" [showViewButton]="true"
+      [searchable]="true" [pagination]="true" [pageSize]="10" [title]="''" [showHeader]="true" [size]="'s'"
+      (rowClick)="onRowClick($event)"></app-table-data>
+  </div>
+
+  <!-- Project Performance Table -->
+  <div *ngIf="activeTabIndex === 1" class="table-container">
+    <app-table-data [columns]="projectColumns" [data]="projectPerformance" [actions]="actions"
+      [contextMenuActions]="contextMenuActions" [showCheckboxes]="false" [showRowNumbers]="true" [showViewButton]="true"
+      [searchable]="true" [pagination]="true" [pageSize]="10" [title]="''" [showHeader]="true" [size]="'s'"
+      (rowClick)="onRowClick($event)"></app-table-data>
+
+    <!-- Employee Breakdown by Project -->
+    <div class="project-details-section">
+      <h2 tuiTitle size="s" class="section-title">Employee Breakdown by Project</h2>
+      <div class="project-details-grid">
+        <div tuiCardLarge *ngFor="let project of projectPerformance" class="project-detail-card">
+          <div class="project-detail-header">
+            <h3>{{ project.projectName }}</h3>
+            <tui-badge tuiStatus size="s" [appearance]="getStatusAppearance(project.status)">
+              {{ project.status }}
+            </tui-badge>
+          </div>
+          <div class="project-detail-stats">
+            <div class="detail-stat">
+              <span class="detail-label">Completion Rate:</span>
+              <span class="detail-value" [class.high-rate]="project.completionRate >= 80"
+                [class.medium-rate]="project.completionRate >= 50 && project.completionRate < 80"
+                [class.low-rate]="project.completionRate < 50">
+                {{ project.completionRate }}%
+              </span>
+            </div>
+            <div class="detail-stat">
+              <span class="detail-label">Tasks:</span>
+              <span class="detail-value">{{ project.completedTasks }}/{{ project.totalTasks }}</span>
+            </div>
+            <div class="project-progress-container">
+              <div class="project-progress-bar">
+                <div class="project-progress-fill" [style.width.%]="project.completionRate"
+                  [class.progress-high]="project.completionRate >= 80"
+                  [class.progress-medium]="project.completionRate >= 50 && project.completionRate < 80"
+                  [class.progress-low]="project.completionRate < 50">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="employee-list">
+            <h4>Team Members:</h4>
+            <div *ngFor="let employee of project.employees" class="employee-item">
+              <tui-avatar size="s"
+                [class.avatar-high-performer]="(employee.completedTasks / employee.assignedTasks) >= 0.8">{{
+                getEmployeeInitials(employee.name) }}</tui-avatar>
+              <div class="employee-info">
+                <div class="employee-name-row">
+                  <span class="employee-name">{{ employee.name }}</span>
+                  <span class="employee-rate">{{ employee.assignedTasks > 0 ? ((employee.completedTasks /
+                    employee.assignedTasks) * 100).toFixed(0) : 0 }}%</span>
+                </div>
+                <div class="employee-tasks-row">
+                  <span class="employee-tasks">
+                    {{ employee.completedTasks }}/{{ employee.assignedTasks }} tasks completed
+                  </span>
+                  <div class="employee-mini-progress">
+                    <div class="mini-progress-bar">
+                      <div class="mini-progress-fill"
+                        [style.width.%]="employee.assignedTasks > 0 ? (employee.completedTasks / employee.assignedTasks) * 100 : 0">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task Details Table -->
+  <div *ngIf="activeTabIndex === 2" class="table-container">
+    <app-table-data [columns]="taskColumns" [data]="taskDetails" [actions]="actions"
+      [contextMenuActions]="contextMenuActions" [showCheckboxes]="false" [showRowNumbers]="true" [showViewButton]="true"
+      [searchable]="true" [pagination]="true" [pageSize]="10" [title]="''" [showHeader]="true" [size]="'s'"
+      (rowClick)="onRowClick($event)"></app-table-data>
+  </div>
+</div>

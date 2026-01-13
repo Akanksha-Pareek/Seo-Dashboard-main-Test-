@@ -1,0 +1,438 @@
+<!-- Success Notification - Positioned on right side top -->
+<div *ngIf="submissionStatus() === 'success'" class="notification-success">
+  <tui-notification size="l" appearance="success">
+    <span *ngIf="!isEditMode()">Project created successfully!</span>
+    <span *ngIf="isEditMode()">Project updated successfully!</span>
+    <button iconStart="@tui.x" tuiIconButton type="button" (click)="submissionStatus.set('idle')">
+      Close
+    </button>
+  </tui-notification>
+</div>
+
+<!-- Error Notification - Positioned on right side top -->
+<div *ngIf="submissionStatus() === 'error'" class="notification-error">
+  <tui-notification size="m" appearance="error">
+    Please fill all required fields correctly or check your connection.
+    <button iconStart="@tui.x" tuiIconButton type="button" (click)="submissionStatus.set('idle')">
+      Close
+    </button>
+  </tui-notification>
+</div>
+
+<tui-drawer *tuiPopup="open()">
+  <div class="tui-scrollbar">
+    <form [formGroup]="projectForm" [style.max-width.rem]="35" tuiForm="m" (ngSubmit)="onSubmit()"
+      (keypress)="onKeyPress($event)">
+      <header tuiHeader>
+        <h3 tuiTitle>
+          <span *ngIf="!isEditMode()">Add Project</span>
+          <span *ngIf="isEditMode()">Edit Project</span>
+          <span tuiSubtitle>
+            <span *ngIf="!isEditMode()">Add a new project to your account.</span>
+            <span *ngIf="isEditMode()">Update project information and settings.</span>
+          </span>
+        </h3>
+        <button appearance="primary" iconStart="@tui.x" tuiIconButton type="button" (click)="closeDrawer()">
+          Close
+        </button>
+      </header>
+
+      <tui-tabs [(activeItemIndex)]="activeItemIndex">
+        <button 
+          iconStart="@tui.globe" 
+          tuiTab 
+          type="button" 
+          (click)="onClick('Website')"
+          [disabled]="isWebsiteTabDisabled()">
+          Website
+        </button>
+        <button 
+          iconStart="@tui.chart-candlestick" 
+          tuiTab 
+          type="button" 
+          (click)="onClick('SEO')"
+          [disabled]="isSeoTabDisabled()">
+          SEO
+        </button>
+      </tui-tabs>
+
+      <ng-container *ngIf="activeItemIndex === 0">
+        <app-input-heading heading="Website Details"></app-input-heading> 
+        <fieldset>
+          <div class="stack">
+            <tui-textfield>
+              <label tuiLabel>Website Name</label>
+              <input formControlName="websiteNameValue" tuiTextfield placeholder="Website name" />
+            </tui-textfield>
+            <tui-error formControlName="websiteNameValue" [error]="[] | tuiFieldError | async" />
+          </div>
+  
+          <div class="stack">
+            <tui-textfield>
+              <label tuiLabel>Website URL(optional)</label>
+              <input formControlName="websiteUrlValue" tuiTextfield placeholder="Website URL" />
+            </tui-textfield>
+            <tui-error formControlName="websiteUrlValue" [error]="[] | tuiFieldError | async" />
+          </div>
+        </fieldset>
+        <app-input-heading heading="Website Hosting Details"></app-input-heading>
+        <fieldset>
+          <div class="stack">
+            <tui-textfield>
+              <label tuiLabel>Hosting Username</label>
+              <input formControlName="hostingUsernameValue" tuiTextfield placeholder="Hosting username" />
+            </tui-textfield>
+            <tui-error formControlName="hostingUsernameValue" [error]="[] | tuiFieldError | async" />
+          </div>
+  
+          <div class="stack">
+            <tui-textfield>
+              <label tuiLabel>Hosting Password</label>
+              <input formControlName="adminPasswordValue" tuiTextfield type="password" placeholder="Admin Password" />
+              <tui-icon tuiPassword />
+            </tui-textfield>
+            <tui-error formControlName="adminPasswordValue" [error]="[] | tuiFieldError | async" />
+          </div>
+        </fieldset>
+
+        <app-input-heading heading="Website Hosting Details"></app-input-heading>
+        <fieldset>
+          <div class="stack">
+            <tui-textfield>
+              <label tuiLabel>Website Name</label>
+              <input formControlName="websiteNameValue" tuiTextfield placeholder="Website name" />
+            </tui-textfield>
+            <tui-error formControlName="websiteNameValue" [error]="[] | tuiFieldError | async" />
+          </div>
+  
+          <div class="stack">
+            <tui-textfield>
+              <label tuiLabel>Website URL(optional)</label>
+              <input formControlName="websiteUrlValue" tuiTextfield placeholder="Website URL" />
+            </tui-textfield>
+            <tui-error formControlName="websiteUrlValue" [error]="[] | tuiFieldError | async" />
+          </div>
+        </fieldset>
+
+
+
+        <app-input-heading heading="Start Date / Expected end date"></app-input-heading>
+        <fieldset>
+          <div class="stack">
+            <tui-textfield>
+              <label tuiLabel>Start Date</label>
+              <input
+                  tuiInputDate
+                  formControlName="startDateValue"
+              />
+              <tui-calendar *tuiTextfieldDropdown />
+          </tui-textfield>
+          
+            <tui-error formControlName="startDateValue" [error]="[] | tuiFieldError | async" />
+          </div>
+  
+          <div class="stack">
+            <tui-textfield>
+              <label tuiLabel>Expected end date</label>
+              <input
+                  tuiInputDate
+                  formControlName="endDateValue"
+              />
+              <tui-calendar *tuiTextfieldDropdown />
+          </tui-textfield>
+          
+            <tui-error formControlName="endDateValue" [error]="[] | tuiFieldError | async" />
+          </div>
+        </fieldset>
+
+        <!-- Manager and Employee Fields - Before Logo -->
+        <app-input-heading heading="Manager and Employee"></app-input-heading>
+        <fieldset>
+          <div class="stack" [style.width]="'100%'">
+            <tui-textfield tuiChevron [tuiTextfieldCleaner]="false" [style.width]="'100%'">
+              <label tuiLabel>Manager</label>
+              <input formControlName="managerValue" tuiSelect placeholder="Select Manager" />
+              <tui-data-list-wrapper *tuiTextfieldDropdown new [items]="managers"></tui-data-list-wrapper>
+            </tui-textfield>
+            <tui-error formControlName="managerValue" [error]="[] | tuiFieldError | async" />
+          </div>
+          <div class="stack" [style.width]="'100%'">
+            <tui-textfield tuiChevron [tuiTextfieldCleaner]="false" [style.width]="'100%'">
+              <label tuiLabel>Employee</label>
+              <input formControlName="employeeValue" tuiSelect placeholder="Select Employee" />
+              <tui-data-list-wrapper *tuiTextfieldDropdown new [items]="employees"></tui-data-list-wrapper>
+            </tui-textfield>
+            <tui-error formControlName="employeeValue" [error]="[] | tuiFieldError | async" />
+          </div>
+        </fieldset>
+
+    
+
+        <app-input-heading heading="Website Logo"></app-input-heading>
+        <label tuiInputFiles>
+          <input accept="image/*" tuiInputFiles [formControl]="logoControl" />
+          <ng-template let-dragged>
+            <div *ngIf="dragged; else base" class="content">
+              <tui-avatar appearance="secondary" src="@tui.droplet" />
+              <div>
+                Drop it like it's hot!
+                <br />
+                <br />
+              </div>
+            </div>
+            <ng-template #base>
+              <div class="content">
+                <tui-avatar appearance="secondary" src="@tui.cloud-upload" />
+                <div>
+                  Drag and drop file here or
+                  <a tuiLink>click to upload</a>
+                </div>
+              </div>
+            </ng-template>
+          </ng-template>
+        </label>
+  
+        <tui-files class="tui-space_top-4">
+          <tui-file *ngIf="loadingFiles$ | async as file" [file]="file" [leftContent]="content" (remove)="removeFile()">
+            <span class="tui-text_body-s-2">file is on checking</span>
+          </tui-file>
+        </tui-files>
+  
+        <ng-template #content>
+          <tui-icon icon="@tui.clock" />
+        </ng-template>
+        <tui-error [formControl]="logoControl" [error]="[] | tuiFieldError | async" />
+  
+       </ng-container> 
+     <ng-container *ngIf="activeItemIndex === 1">
+      <app-input-heading heading="Project Details"></app-input-heading> 
+      <fieldset>
+        <div class="stack">
+          <tui-textfield>
+            <label tuiLabel>Project Name</label>
+            <input formControlName="projectNameValue" tuiTextfield placeholder="Project name" />
+          </tui-textfield>
+          <tui-error formControlName="projectNameValue" [error]="[] | tuiFieldError | async" />
+        </div>
+
+        <div class="stack">
+          <tui-textfield>
+            <label tuiLabel>Project URL</label>
+            <input formControlName="projectUrlValue" tuiTextfield placeholder="Project URL" />
+          </tui-textfield>
+          <tui-error formControlName="projectUrlValue" [error]="[] | tuiFieldError | async" />
+        </div>
+      </fieldset>
+      <app-input-heading heading="Website Admin"></app-input-heading>
+      <fieldset>
+        <div class="stack">
+          <tui-textfield>
+            <label tuiLabel>Website Admin</label>
+            <input formControlName="websiteAdminValue" tuiTextfield placeholder="Website Admin" />
+          </tui-textfield>
+          <tui-error formControlName="websiteAdminValue" [error]="[] | tuiFieldError | async" />
+        </div>
+
+        <div class="stack">
+          <tui-textfield>
+            <label tuiLabel>Admin Password</label>
+            <input formControlName="adminPasswordValue" tuiTextfield type="password" placeholder="Admin Password" />
+            <tui-icon tuiPassword />
+          </tui-textfield>
+          <tui-error formControlName="adminPasswordValue" [error]="[] | tuiFieldError | async" />
+        </div>
+      </fieldset>
+      <fieldset>
+        <div class="stack">
+          <tui-textfield>
+            <label tuiLabel>Login Link</label>
+            <input formControlName="loginLinkValue" tuiTextfield placeholder="Login Link" />
+          </tui-textfield>
+          <tui-error formControlName="loginLinkValue" [error]="[] | tuiFieldError | async" />
+        </div>
+
+        <div class="stack">
+          <tui-textfield>
+            <label tuiLabel>Gmail Id</label>
+            <input formControlName="gmailIdValue" tuiTextfield type="email" placeholder="Enter gmail" />
+          </tui-textfield>
+          <tui-error formControlName="gmailIdValue" [error]="[] | tuiFieldError | async" />
+        </div>
+      </fieldset>
+      <app-input-heading heading="Gmail Info"></app-input-heading>
+      <fieldset>
+        <div class="stack">
+          <tui-textfield>
+            <label tuiLabel>Gmail Password</label>
+            <input formControlName="gmailPasswordValue" tuiTextfield type="password"
+              placeholder="Enter Gmail Password" />
+            <tui-icon tuiPassword />
+          </tui-textfield>
+          <tui-error formControlName="gmailPasswordValue" [error]="[] | tuiFieldError | async" />
+        </div>
+        <div class="stack">
+          <tui-textfield>
+            <label tuiLabel>Google Search Console Id</label>
+            <input formControlName="googleSearchConsoleIdValue" tuiTextfield
+              placeholder="Enter Google Search Console Id" />
+          </tui-textfield>
+          <tui-error formControlName="googleSearchConsoleIdValue" [error]="[] | tuiFieldError | async" />
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <div class="stack">
+          <tui-textfield>
+            <label tuiLabel>Console Password</label>
+            <input formControlName="consolePasswordValue" tuiTextfield type="password"
+              placeholder="Enter Console Password" />
+            <tui-icon tuiPassword />
+          </tui-textfield>
+          <tui-error formControlName="consolePasswordValue" [error]="[] | tuiFieldError | async" />
+        </div>
+
+        <div class="stack">
+          <tui-textfield>
+            <label tuiLabel>GA Id</label>
+            <input formControlName="gaIdValue" tuiTextfield placeholder="Enter GA Id" />
+          </tui-textfield>
+          <tui-error formControlName="gaIdValue" [error]="[] | tuiFieldError | async" />
+        </div>
+      </fieldset>
+
+      <app-input-heading heading="Tag Manager Info"></app-input-heading>
+      <fieldset>
+
+        <div class="stack">
+          <tui-textfield>
+            <label tuiLabel>Tag Manager Id</label>
+            <input formControlName="tagManagerIdValue" tuiTextfield placeholder="Enter Tag Manager Id" />
+          </tui-textfield>
+          <tui-error formControlName="tagManagerIdValue" [error]="[] | tuiFieldError | async" />
+        </div>
+
+        <div class="stack">
+          <tui-textfield>
+            <label tuiLabel>Tag Manager Password</label>
+            <input formControlName="tagManagerPasswordValue" tuiTextfield type="password"
+              placeholder="Enter Tag Manager Password" />
+            <tui-icon tuiPassword />
+          </tui-textfield>
+          <tui-error formControlName="tagManagerPasswordValue" [error]="[] | tuiFieldError | async" />
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <div class="stack">
+          <tui-textfield>
+            <label tuiLabel>GA Password</label>
+            <input formControlName="gaPasswordValue" tuiTextfield type="password" placeholder="Enter GA Password" />
+            <tui-icon tuiPassword />
+          </tui-textfield>
+          <tui-error formControlName="gaPasswordValue" [error]="[] | tuiFieldError | async" />
+        </div>
+        <div class="stack">
+          <tui-textfield>
+            <label tuiLabel>Number of Keyword</label>
+            <input formControlName="numberOfKeywordValue" tuiTextfield type="number" placeholder="Number of Keyword" />
+          </tui-textfield>
+          <tui-error formControlName="numberOfKeywordValue" [error]="[] | tuiFieldError | async" />
+        </div>
+
+      </fieldset>
+
+      <app-input-heading heading="Target Location"></app-input-heading>
+      <fieldset>
+        <div class="stack">
+          <tui-textfield>
+            <label tuiLabel>Target Location</label>
+            <input formControlName="targetLocationValue" tuiTextfield placeholder="Target Location" />
+          </tui-textfield>
+          <tui-error formControlName="targetLocationValue" [error]="[] | tuiFieldError | async" />
+        </div>
+        <div class="stack">
+          <tui-textfield>
+            <label tuiLabel>Start Date</label>
+            <input
+                tuiInputDate
+                formControlName="targetLocationValue"
+            />
+            <tui-calendar *tuiTextfieldDropdown />
+        </tui-textfield>
+          <tui-error formControlName="startDateValue" [error]="[] | tuiFieldError | async" />
+        </div>
+
+      </fieldset>
+
+      <!-- Manager and Employee Fields - Before Logo -->
+      <app-input-heading heading="Manager and Employee"></app-input-heading>
+      <fieldset>
+        <div class="stack" [style.width]="'100%'">
+          <tui-textfield tuiChevron [tuiTextfieldCleaner]="false" [style.width]="'100%'">
+            <label tuiLabel>Manager</label>
+            <input formControlName="managerValue" tuiSelect placeholder="Select Manager" />
+            <tui-data-list-wrapper *tuiTextfieldDropdown new [items]="managers"></tui-data-list-wrapper>
+          </tui-textfield>
+          <tui-error formControlName="managerValue" [error]="[] | tuiFieldError | async" />
+        </div>
+        <div class="stack" [style.width]="'100%'">
+          <tui-textfield tuiChevron [tuiTextfieldCleaner]="false" [style.width]="'100%'">
+            <label tuiLabel>Employee</label>
+            <input formControlName="employeeValue" tuiSelect placeholder="Select Employee" />
+            <tui-data-list-wrapper *tuiTextfieldDropdown new [items]="employees"></tui-data-list-wrapper>
+          </tui-textfield>
+          <tui-error formControlName="employeeValue" [error]="[] | tuiFieldError | async" />
+        </div>
+      </fieldset>
+
+     
+      <app-input-heading heading="Logo"></app-input-heading>
+      <label tuiInputFiles>
+        <input accept="image/*" tuiInputFiles [formControl]="logoControl" />
+        <ng-template let-dragged>
+          <div *ngIf="dragged; else base" class="content">
+            <tui-avatar appearance="secondary" src="@tui.droplet" />
+            <div>
+              Drop it like it's hot!
+              <br />
+              <br />
+            </div>
+          </div>
+          <ng-template #base>
+            <div class="content">
+              <tui-avatar appearance="secondary" src="@tui.cloud-upload" />
+              <div>
+                Drag and drop file here or
+                <a tuiLink>click to upload</a>
+              </div>
+            </div>
+          </ng-template>
+        </ng-template>
+      </label>
+
+      <tui-files class="tui-space_top-4">
+        <tui-file *ngIf="loadingFiles$ | async as file" [file]="file" [leftContent]="content" (remove)="removeFile()">
+          <span class="tui-text_body-s-2">file is on checking</span>
+        </tui-file>
+      </tui-files>
+
+      <ng-template #content>
+        <tui-icon icon="@tui.clock" />
+      </ng-template>
+      <tui-error [formControl]="logoControl" [error]="[] | tuiFieldError | async" />
+
+     </ng-container>
+  
+    </form>
+  </div>
+  <footer style="display: flex; justify-content: flex-end; gap: 1rem; padding: 1rem;">
+    <button appearance="text" size="m" tuiButton type="button" (click)="closeDrawer()"
+      [disabled]="submissionStatus() === 'success'">Cancel</button>
+    <button appearance="primary" size="m" tuiButton type="submit" (click)="onSubmit()"
+      [disabled]="submissionStatus() === 'success'">
+      <span *ngIf="submissionStatus() === 'success'">Submitted!</span>
+      <span *ngIf="submissionStatus() !== 'success' && !isEditMode()">Create</span>
+      <span *ngIf="submissionStatus() !== 'success' && isEditMode()">Update</span>
+    </button>
+  </footer>
+</tui-drawer>

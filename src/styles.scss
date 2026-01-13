@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --tui-font-heading: 'Inter', sans-serif;
+  --tui-font-text: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--tui-base-02);
+  color: var(--tui-text-01);
+  -webkit-font-smoothing: antialiased;
+}
+
+main[tuiNavigationMain] {
+  border: 0 !important;
+  background-color: var(--tui-base-01);
+  border-top-left-radius: 1.5rem;
+  padding: 2rem !important;
+  /* Add breathing room */
+  margin-top: 0 !important;
+  min-height: calc(100vh - 4rem);
+  /* Adjust based on header */
+  box-shadow: -4px -4px 10px rgba(0, 0, 0, 0.02);
+  /* Subtle depth */
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--tui-base-04);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--tui-base-05);
+}
+
+.btn-group {
+  display: flex;
+  gap: .5rem;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.delete-button {
+  color: var(--tui-status-negative) !important;
+}
+
+/* Remove box-shadow from all input fields */
+input,
+textarea,
+[tuiTextfield],
+[tuiTextarea],
+tui-textfield,
+tui-textarea,
+.tui-textfield,
+.tui-textarea,
+[tuiAppearance][data-appearance='textfield'] {
+  box-shadow: none !important;
+}
+/* SAFE: Only remove shadow, DO NOT touch color */
+
+
+/* Remove border-radius and box-shadow from all tables */
+table,
+[tuiTable],
+tui-table,
+.data-table,
+.table-container,
+.table-wrapper {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+/* ========================================= */
+/* FIX: Taiga UI text invisible while typing */
+/* ========================================= */
+
+/* ================================================= */
+/* 🔥 FINAL FIX — Taiga UI input text invisible bug */
+/* ================================================= */
+
+/* ================================
+   FIX: Taiga UI input text invisible
+   ================================ */
+

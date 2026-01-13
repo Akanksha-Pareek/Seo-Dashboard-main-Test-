@@ -1,0 +1,48 @@
+<div class="spaces">
+  <div class="spaces-header">
+    <h1 tuiTitle>Spaces</h1>
+    <button tuiButton appearance="primary" iconStart="@tui.plus" (click)="showCreateModal = true">
+      Create Space
+    </button>
+  </div>
+
+  <div class="spaces-grid">
+    <div tuiCardLarge *ngFor="let space of spaces" class="space-card" [routerLink]="['/spaces', space.id]">
+      <div class="space-header" [style.background-color]="space.color + '20'">
+        <div class="space-icon" [style.color]="space.color">
+          <tui-icon [icon]="space.icon"></tui-icon>
+        </div>
+        <h2>{{ space.name }}</h2>
+      </div>
+      <div class="space-stats">
+        <div class="stat">
+          <tui-icon icon="@tui.users"></tui-icon>
+          <span>{{ space.members }} Members</span>
+        </div>
+        <div class="stat">
+          <tui-icon icon="@tui.folder"></tui-icon>
+          <span>{{ space.projects }} Projects</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" *ngIf="showCreateModal" (click)="showCreateModal = false">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <h2>Create New Space</h2>
+      <div class="form-group">
+        <label>Space Name</label>
+        <input tuiTextfield type="text" [(ngModel)]="newSpace.name" placeholder="Enter space name" />
+      </div>
+      <div class="form-group">
+        <label>Color</label>
+        <input tuiTextfield type="color" [(ngModel)]="newSpace.color" />
+      </div>
+      <div class="modal-actions">
+        <button tuiButton appearance="secondary" (click)="showCreateModal = false">Cancel</button>
+        <button tuiButton appearance="primary" (click)="createSpace()">Create</button>
+      </div>
+    </div>
+  </div>
+</div>
+

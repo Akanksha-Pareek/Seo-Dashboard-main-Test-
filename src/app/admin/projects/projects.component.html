@@ -1,0 +1,18 @@
+<div class="projects-page">
+  <app-head [title]="'Projects'"
+    [subtitle]="rows.length + ' items • Sorted by latest • Updated ' + getLastUpdatedTime()">
+    <button button-slot tuiIconButton appearance="primary" iconStart="@tui.plus" size="m" (click)="createNewProject()"
+      *ngIf="canCreateProject">
+      Create New Project
+    </button>
+  </app-head>
+
+  <app-table-data [columns]="columns" [data]="projects" [actions]="actions" [contextMenuActions]="contextMenuActions"
+    [showCheckboxes]="true" [showRowNumbers]="true" [showViewButton]="true" [searchable]="true" [pagination]="true"
+    [pageSize]="10" [title]="''" [showHeader]="false" [size]="'s'" (rowClick)="onRowClick($event)"></app-table-data>
+
+  <app-add-project-dialog (projectCreated)="onProjectCreated()" (projectUpdated)="onProjectUpdated()">
+  </app-add-project-dialog>
+
+  <app-project-details-drawer></app-project-details-drawer>
+</div>

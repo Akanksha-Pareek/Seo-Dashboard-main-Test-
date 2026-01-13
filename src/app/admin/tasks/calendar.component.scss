@@ -1,0 +1,86 @@
+.calendar {
+  padding: 2rem;
+
+  .calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+
+    .calendar-controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+
+      .month-year {
+        font-size: 1.25rem;
+        font-weight: 600;
+        min-width: 200px;
+        text-align: center;
+      }
+    }
+  }
+
+  .calendar-grid {
+    .weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+
+      .weekday {
+        text-align: center;
+        font-weight: 600;
+        padding: 0.5rem;
+        color: var(--tui-text-02);
+      }
+    }
+
+    .calendar-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.5rem;
+
+      .calendar-day {
+        min-height: 120px;
+        background: var(--tui-base-02);
+        border-radius: 8px;
+        padding: 0.5rem;
+        border: 1px solid var(--tui-base-03);
+
+        &.empty {
+          background: transparent;
+          border: none;
+        }
+
+        .day-number {
+          font-weight: 600;
+          margin-bottom: 0.5rem;
+        }
+
+        .day-tasks {
+          display: flex;
+          flex-direction: column;
+          gap: 0.25rem;
+
+          .task-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            padding: 0.25rem;
+            background: var(--tui-base-03);
+            border-radius: 4px;
+            cursor: pointer;
+
+            &:hover {
+              background: var(--tui-base-03);
+              opacity: 0.8;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+

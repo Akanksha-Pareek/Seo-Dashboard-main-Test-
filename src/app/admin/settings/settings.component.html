@@ -1,0 +1,59 @@
+<div class="settings">
+  <div class="settings-header">
+    <h1 tuiTitle>Settings</h1>
+    <button tuiButton appearance="primary" (click)="saveSettings()">
+      Save Changes
+    </button>
+  </div>
+
+  <div class="settings-content">
+    <div tuiCardLarge class="settings-section">
+      <h2>Profile</h2>
+      <div class="form-group">
+        <label>Name</label>
+        <input tuiTextfield type="text" [(ngModel)]="user.name" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input tuiTextfield type="email" [(ngModel)]="user.email" />
+      </div>
+      <div class="form-group">
+        <label>Role</label>
+        <input tuiTextfield type="text" [(ngModel)]="user.role" readonly />
+      </div>
+    </div>
+
+    <div tuiCardLarge class="settings-section">
+      <h2>Preferences</h2>
+      <div class="setting-item">
+        <div class="setting-info">
+          <h3>Notifications</h3>
+          <p>Receive notifications for updates</p>
+        </div>
+        <input tuiSwitch type="checkbox" [(ngModel)]="settings.notifications" />
+      </div>
+      <div class="setting-item">
+        <div class="setting-info">
+          <h3>Email Updates</h3>
+          <p>Receive email notifications</p>
+        </div>
+        <input tuiSwitch type="checkbox" [(ngModel)]="settings.emailUpdates" />
+      </div>
+      <div class="setting-item">
+        <div class="setting-info">
+          <h3>Dark Mode</h3>
+          <p>Use dark theme</p>
+        </div>
+        <input tuiSwitch type="checkbox" [(ngModel)]="settings.darkMode" />
+      </div>
+      <div class="setting-item">
+        <div class="setting-info">
+          <h3>Auto Save</h3>
+          <p>Automatically save changes</p>
+        </div>
+        <input tuiSwitch type="checkbox" [(ngModel)]="settings.autoSave" />
+      </div>
+    </div>
+  </div>
+</div>
+

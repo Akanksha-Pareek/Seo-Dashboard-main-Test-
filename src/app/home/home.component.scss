@@ -1,0 +1,131 @@
+.home-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.header-section {
+    margin-bottom: 2rem;
+}
+
+.tasks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+}
+
+.task-card {
+    background: var(--tui-base-01);
+    border: 1px solid var(--tui-base-03);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        border-color: var(--tui-primary);
+    }
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+
+    .task-title-group {
+        h3 {
+            margin: 0 0 0.5rem 0;
+            font-weight: 600;
+        }
+    }
+}
+
+.task-desc {
+    color: var(--tui-text-02);
+    flex-grow: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.task-meta {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.task-actions {
+    border-top: 1px solid var(--tui-base-03);
+    padding-top: 1rem;
+    margin-top: 1rem;
+}
+
+.completed-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--tui-success-fill);
+
+    .success-icon {
+        height: 1.2rem;
+        width: 1.2rem;
+    }
+}
+
+// ... existing styles ...
+.no-tasks {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 4rem;
+    background: var(--tui-base-02);
+    border-radius: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    .empty-icon {
+        width: 4rem;
+        height: 4rem; // increased size
+        color: var(--tui-base-04);
+        margin-bottom: 1rem;
+        display: block; // ensure block display for sizing
+    }
+}
+
+// Adjust svg icon size via CSS variable if needed for tui-icon
+tui-icon.empty-icon {
+    --tui-icon-size: 4rem;
+}
+
+// Dialog Styles
+.dialog-header {
+    background: linear-gradient(135deg, var(--tui-primary) 0%, var(--tui-info-fill) 100%);
+    padding: 2rem;
+    color: white;
+    border-radius: 1.5rem 1.5rem 0 0;
+    margin: -0.5rem -1.5rem 2rem -1.5rem; // Negative margin to bleed to edges in default dialog
+    // Note: For size='m', padding might vary on container, but negative margins help expand header
+
+    h2 {
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 600;
+    }
+
+    p {
+        margin: 0.5rem 0 0 0;
+        opacity: 0.9;
+        font-size: 0.9rem;
+    }
+}
+
+.tui-form__buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+}

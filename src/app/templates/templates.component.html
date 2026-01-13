@@ -1,0 +1,41 @@
+<div class="templates">
+  <div class="templates-header">
+    <h1 tuiTitle>Templates</h1>
+    <button tuiButton appearance="primary" iconStart="@tui.plus" (click)="showCreateModal = true">
+      New Template
+    </button>
+  </div>
+
+  <div class="templates-grid">
+    <div tuiCardLarge *ngFor="let template of templates" class="template-card">
+      <div class="template-icon">
+        <tui-icon [icon]="template.icon"></tui-icon>
+      </div>
+      <h3>{{ template.name }}</h3>
+      <div class="template-meta">
+        <tui-badge>{{ template.type }}</tui-badge>
+        <span>{{ template.tasks }} Tasks</span>
+      </div>
+      <button tuiButton appearance="secondary" size="s">Use Template</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" *ngIf="showCreateModal" (click)="showCreateModal = false">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <h2>Create New Template</h2>
+      <div class="form-group">
+        <label>Template Name</label>
+        <input tuiTextfield type="text" [(ngModel)]="newTemplate.name" placeholder="Enter template name" />
+      </div>
+      <div class="form-group">
+        <label>Type</label>
+        <input tuiTextfield type="text" [(ngModel)]="newTemplate.type" placeholder="Enter template type" />
+      </div>
+      <div class="modal-actions">
+        <button tuiButton appearance="secondary" (click)="showCreateModal = false">Cancel</button>
+        <button tuiButton appearance="primary" (click)="createTemplate()">Create</button>
+      </div>
+    </div>
+  </div>
+</div>
+

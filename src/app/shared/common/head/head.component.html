@@ -1,0 +1,18 @@
+<div class="container">
+  <div class="flex">
+    <h2 tuiTitle>
+      <span>{{ title }}</span>
+      <div tuiSubtitle [style.color]="'var(--tui-text-secondary)'">
+        {{ subtitle }}
+      </div>
+    </h2>
+    <div class="button-groups">
+      <!-- Button content projected from parent -->
+      <ng-content select="[button-slot]"></ng-content>
+      
+      <!-- Other content projected from parent -->
+      <ng-content></ng-content>   
+    </div>
+  </div>
+</div>
+

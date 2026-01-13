@@ -1,0 +1,87 @@
+<div class="custom-fields">
+  <div class="custom-fields-header">
+    <h3 class="section-title">Custom Fields</h3>
+  </div>
+
+  <div *ngIf="customFields.length > 0" class="fields-list">
+    <div *ngFor="let field of customFields" class="field-item">
+      <label>{{ field.name }}</label>
+      <div class="field-input-container">
+        <input
+          *ngIf="field.type === 'text'"
+          tuiTextfield
+          type="text"
+          [value]="field.value"
+          (input)="updateCustomFieldValue(field.id, $any($event.target).value)"
+          [placeholder]="'Enter ' + field.name"
+        />
+        <textarea
+          *ngIf="field.type === 'textarea'"
+          tuiTextfield
+          [value]="field.value"
+          (input)="updateCustomFieldValue(field.id, $any($event.target).value)"
+          [placeholder]="'Enter ' + field.name"
+          rows="3"
+        ></textarea>
+        <button
+          tuiIconButton
+          appearance="flat"
+          type="button"
+          icon="@tui.close"
+          size="xs"
+          (click)="removeCustomField(field.id)"
+          class="remove-button"
+        ></button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!showCreateField && !customFields.length" class="create-field-section">
+    <button
+      tuiButton
+      appearance="flat"
+      type="button"
+      iconStart="@tui.plus"
+      (click)="showCreateField = true"
+    >
+      + Create new field
+    </button>
+  </div>
+
+  <div *ngIf="showCreateField" class="create-field-form">
+    <input
+      tuiTextfield
+      type="text"
+      [(ngModel)]="newFieldName"
+      placeholder="Field name"
+      (keyup.enter)="createCustomField()"
+      class="field-name-input"
+    />
+    <select
+      tuiTextfield
+      [(ngModel)]="newFieldType"
+      class="field-type-select"
+    >
+      <option value="text">Text</option>
+      <option value="textarea">Textarea</option>
+    </select>
+    <div class="form-actions">
+      <button
+        tuiButton
+        appearance="flat"
+        type="button"
+        (click)="createCustomField()"
+      >
+        Add
+      </button>
+      <button
+        tuiButton
+        appearance="flat"
+        type="button"
+        (click)="showCreateField = false"
+      >
+        Cancel
+      </button>
+    </div>
+  </div>
+</div>

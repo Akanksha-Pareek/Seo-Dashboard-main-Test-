@@ -1,0 +1,74 @@
+<div class="activity-page">
+  <app-head
+    [title]="'Activity'"
+    [subtitle]="getSubtitle()">
+    <button 
+      button-slot
+      tuiButton 
+      appearance="secondary"
+      type="button"
+      [tuiDropdown]="activityDropdown"
+      [tuiDropdownOpen]="isDropdownOpen()"
+      (click)="toggleDropdown($event)">
+      {{ selectedActivityType() }}
+      <tui-icon icon="@tui.chevron-down" class="dropdown-icon"></tui-icon>
+    </button>
+    <ng-template #activityDropdown>
+      <tui-data-list tuiDataListDropdownManager>
+        <button
+          *ngFor="let type of activityTypes"
+          tuiOption
+          type="button"
+          [class.selected]="selectedActivityType() === type"
+          (click)="selectActivityType(type)">
+          {{ type }}
+        </button>
+      </tui-data-list>
+    </ng-template>
+  </app-head>
+
+  <!-- Table view for "on page", "off page", and "website" -->
+  <div *ngIf="selectedActivityType() === 'on page' || selectedActivityType() === 'off page' || selectedActivityType() === 'website'" class="table-view">
+    <ng-template #imageCellTemplate let-row let-column="column">
+      <img *ngIf="column.key === 'image'" [src]="row.image" [alt]="row.taskName" class="task-image" />
+    </ng-template>
+    
+    <app-table-data
+      [columns]="tableColumns"
+      [data]="tableData"
+      [actions]="tableActions"
+      [contextMenuActions]="tableActions"
+      [showCheckboxes]="true"
+      [showRowNumbers]="true"
+      [showViewButton]="true"
+      [searchable]="true"
+      [pagination]="true"
+      [pageSize]="10"
+      [title]="''"
+      [showHeader]="false"
+      [size]="'s'"
+      [customCellTemplate]="selectedActivityType() === 'on page' ? imageCellTemplate : undefined"
+      (rowClick)="onRowClick($event)">
+    </app-table-data>
+  </div>
+
+  <!-- List view for other activity types (if any) -->
+  <div *ngIf="selectedActivityType() !== 'on page' && selectedActivityType() !== 'off page' && selectedActivityType() !== 'website'" tuiCardLarge class="activity-card">
+    <h2 tuiTitle size="s">Activity: {{ selectedActivityType() }}</h2>
+    <div class="activity-list">
+      <div class="activity-item" *ngFor="let activity of getActivities()">
+        <div class="activity-icon">
+          <tui-icon [icon]="getActivityIcon(activity.type)"></tui-icon>
+        </div>
+        <div class="activity-info">
+          <div class="activity-title">{{ activity.title }}</div>
+          <div class="activity-time">{{ activity.time }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task Details Drawer -->
+  <app-task-details-drawer></app-task-details-drawer>
+</div>
+

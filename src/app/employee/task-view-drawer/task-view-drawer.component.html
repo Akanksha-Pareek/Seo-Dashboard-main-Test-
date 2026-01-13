@@ -1,0 +1,130 @@
+<tui-drawer *tuiPopup="open()">
+  <div class="tui-scrollbar">
+    <header tuiHeader>
+      <h3 tuiTitle>
+        Task Details
+        <span tuiSubtitle>
+          View complete task information and submission details
+        </span>
+      </h3>
+      <button appearance="primary" iconStart="@tui.x" tuiIconButton type="button" (click)="closeDrawer()">
+        Close
+      </button>
+    </header>
+
+    <div *ngIf="taskData()">
+      <app-input-heading heading="Task Information"></app-input-heading>
+
+      <div [style.margin-bottom.rem]="1" [style.margin-top.rem]="1">
+        <div class="tui-text_body-s-2" [style.color]="'var(--tui-text-secondary)'" [style.margin-bottom.rem]="0.5">
+          Task Name
+        </div>
+        <div class="tui-text_body-m-2" [style.font-weight]="600">
+          {{ taskData()?.taskName || '-' }}
+        </div>
+      </div>
+
+      <div [style.display]="'grid'" [style.grid-template-columns]="'repeat(2, 1fr)'" [style.gap.rem]="1" [style.margin-top.rem]="1">
+        <div>
+          <div class="tui-text_body-s-2" [style.color]="'var(--tui-text-secondary)'" [style.margin-bottom.rem]="0.5">
+            Task Type
+          </div>
+          <div class="tui-text_body-s-2" [style.font-weight]="600">
+            {{ getTaskTypeDisplay() }}
+          </div>
+        </div>
+        <div>
+          <div class="tui-text_body-s-2" [style.color]="'var(--tui-text-secondary)'" [style.margin-bottom.rem]="0.5">
+            Status
+          </div>
+          <tui-badge tuiStatus [appearance]="getStatusAppearance(taskData()?.status || '')" size="s">
+            {{ taskData()?.status?.replace('_', ' ') || '-' }}
+          </tui-badge>
+        </div>
+        <div>
+          <div class="tui-text_body-s-2" [style.color]="'var(--tui-text-secondary)'" [style.margin-bottom.rem]="0.5">
+            Priority
+          </div>
+          <tui-badge tuiStatus [appearance]="getPriorityAppearance(taskData()?.priority || '')" size="s">
+            {{ taskData()?.priority || '-' }}
+          </tui-badge>
+        </div>
+        <div>
+          <div class="tui-text_body-s-2" [style.color]="'var(--tui-text-secondary)'" [style.margin-bottom.rem]="0.5">
+            Due Date
+          </div>
+          <div class="tui-text_body-s-2" [style.font-weight]="600">
+            {{ taskData()?.dueDate | customDate }}
+          </div>
+        </div>
+        <div>
+          <div class="tui-text_body-s-2" [style.color]="'var(--tui-text-secondary)'" [style.margin-bottom.rem]="0.5">
+            Assigned Date
+          </div>
+          <div class="tui-text_body-s-2" [style.font-weight]="600">
+            {{ taskData()?.assignedDate | customDate }}
+          </div>
+        </div>
+        <div *ngIf="taskData()?.completedDate">
+          <div class="tui-text_body-s-2" [style.color]="'var(--tui-text-secondary)'" [style.margin-bottom.rem]="0.5">
+            Completed Date
+          </div>
+          <div class="tui-text_body-s-2" [style.font-weight]="600">
+            {{ taskData()?.completedDate | customDate }}
+          </div>
+        </div>
+        <div>
+          <div class="tui-text_body-s-2" [style.color]="'var(--tui-text-secondary)'" [style.margin-bottom.rem]="0.5">
+            Project
+          </div>
+          <div class="tui-text_body-s-2" [style.font-weight]="600">
+            {{ taskData()?.projectName || '-' }}
+          </div>
+        </div>
+      </div>
+      
+      <div [style.margin-bottom.rem]="0.5" [style.margin-top.rem]="1.5">
+        <app-input-heading heading="Task Description"></app-input-heading>
+      </div>
+      <div [style.margin-bottom.rem]="1">
+        <div class="tui-text_body-m-2">
+          {{ taskData()?.description || 'No description available' }}
+        </div>
+      </div>
+
+      <!-- Submission Details -->
+      <div *ngIf="taskData()?.submission" [style.margin-bottom.rem]="0.5" [style.margin-top.rem]="1.5">
+        <app-input-heading heading="Submission Details"></app-input-heading>
+      </div>
+      <div *ngIf="taskData()?.submission" [style.display]="'flex'" [style.flex-direction]="'column'" [style.gap.rem]="1">
+        <div>
+          <div class="tui-text_body-s-2" [style.color]="'var(--tui-text-secondary)'" [style.margin-bottom.rem]="0.5">
+            Submission Date
+          </div>
+          <div class="tui-text_body-s-2" [style.font-weight]="600">
+            {{ taskData()?.submission?.date | customDate }}
+          </div>
+        </div>
+        <div>
+          <div class="tui-text_body-s-2" [style.color]="'var(--tui-text-secondary)'" [style.margin-bottom.rem]="0.5">
+            Submission Note
+          </div>
+          <div class="tui-text_body-m-2">
+            {{ taskData()?.submission?.note || '-' }}
+          </div>
+        </div>
+        <div *ngIf="getSubmissionUrl()">
+          <div class="tui-text_body-s-2" [style.color]="'var(--tui-text-secondary)'" [style.margin-bottom.rem]="0.5">
+            {{ getSubmissionType() }}
+          </div>
+          <div class="tui-text_body-s-2">
+            <a [href]="getSubmissionUrl()" target="_blank" tuiLink>
+              {{ getSubmissionUrl() }}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</tui-drawer>
+

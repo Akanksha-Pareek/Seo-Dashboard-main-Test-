@@ -1,0 +1,98 @@
+
+
+  .stack {
+    display: flex;
+    gap: inherit;
+    flex-direction: column;
+  }
+
+  fieldset {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 1rem;
+    border: none;
+    padding: 0;
+  }
+ 
+  @media (max-width: 768px) {
+    fieldset {
+      grid-template-columns: 1fr;
+    }
+  }
+
+
+
+
+  :host ::ng-deep [tuiAppearance][data-appearance='textfield'] {
+    box-shadow: none !important;
+    height: 44px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: none !important;
+  }
+
+  // Ensure form fields are immediately visible
+  :host ::ng-deep .tui-textfield {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: none !important;
+  }
+
+  :host ::ng-deep input {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: none !important;
+  }
+
+  :host ::ng-deep label {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: none !important;
+  }
+
+  // Ensure drawer content is immediately visible
+  :host ::ng-deep .tui-drawer {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: none !important;
+  }
+
+  :host ::ng-deep .tui-scrollbar {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: none !important;
+  }
+
+.notification-container {
+  position: absolute;
+  top: 0px;
+  right: 10px;
+  z-index: 9999;
+}
+
+.notification-success {
+  position: absolute;
+  top: 0px;
+  right: 10px;
+  z-index: 9999;
+  // Additional success-specific styles can be added here
+}
+
+.notification-error {
+  position: absolute;
+  top: 0px;
+  right: 10px;
+  z-index: 9999;
+  // Additional error-specific styles can be added here
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  text-align: center;
+}

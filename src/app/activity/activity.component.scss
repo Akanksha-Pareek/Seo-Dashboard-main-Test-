@@ -1,0 +1,77 @@
+.activity-page {
+  .table-view {
+    width: 100%;
+    
+    .task-image {
+      width: 40px;
+      height: 40px;
+      border-radius: 4px;
+      object-fit: cover;
+    }
+  }
+
+  .activity-card {
+    padding: 1.5rem;
+
+    h2 {
+      margin-bottom: 1.5rem;
+    }
+
+    .activity-list {
+      .activity-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--tui-base-03);
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        .activity-icon {
+          width: 40px;
+          height: 40px;
+          border-radius: 8px;
+          background: var(--tui-base-02);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .activity-info {
+          flex: 1;
+
+          .activity-title {
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+          }
+
+          .activity-time {
+            color: var(--tui-text-02);
+            font-size: 0.875rem;
+          }
+        }
+      }
+    }
+  }
+
+  .dropdown-icon {
+    margin-left: 0.5rem;
+    transition: transform 0.2s;
+  }
+
+  button[tuiDropdownOpen] .dropdown-icon {
+    transform: rotate(180deg);
+  }
+}
+
+::ng-deep {
+  tui-data-list {
+    button[tuiOption].selected {
+      background: var(--tui-base-02);
+      font-weight: 500;
+    }
+  }
+}
+

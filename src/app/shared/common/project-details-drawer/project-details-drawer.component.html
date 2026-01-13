@@ -1,0 +1,230 @@
+<tui-drawer *tuiPopup="open()">
+    <div class="tui-scrollbar">
+        <header tuiHeader>
+            <h3 tuiTitle>
+                <div class="col-12 full-width flex">
+                    <div class="drawer-title" [style.font]="'var(--tui-font-heading-5)'">
+                        {{ projectData()?.name || '-' }}
+                    </div>
+                    <tui-badge [appearance]="getStatusAppearance()" tuiStatus size="l" [style.margin-right.rem]="1">
+                        {{ projectData()?.status || '-' }}
+                    </tui-badge>
+                </div>
+                <span tuiSubtitle>
+                    View comprehensive project information
+                </span>
+            </h3>
+            <div class="btn-group">
+                <button appearance="primary" iconStart="@tui.x" tuiIconButton type="button" (click)="closeDrawer()">
+                    Close
+                </button>
+            </div>
+        </header>
+
+        <div *ngIf="projectData()">
+            <div class="grid bg-gray">
+                <div class="col-6">
+                    <div class="title">
+                        Project Manager
+                    </div>
+                    <div class="text-sm">{{ projectData()?.manager || '-' }}</div>
+                </div>
+                <div class="col-6">
+                    <div class="title">
+                        Team Size
+                    </div>
+                    <div class="text-sm">{{ projectData()?.teamSize || 0 }} members</div>
+                </div>
+                <div class="col-6">
+                    <div class="title">
+                        Progress
+                    </div>
+                    <div class="text-sm">{{ projectData()?.progress || 0 }}%</div>
+                </div>
+                <div class="col-6">
+                    <div class="title">
+                        Status
+                    </div>
+                    <div class="text-sm">
+                        {{ projectData()?.status || '-' }}
+                    </div>
+                </div>
+            </div>
+
+            <div [style.margin-bottom.rem]=".5" [style.margin-top.rem]="1.5">
+                <app-input-heading heading="Timeline & Budget"></app-input-heading>
+            </div>
+
+            <div class="grid">
+                <div class="col-6" *ngIf="projectData()?.startDate">
+                    <div class="title">
+                        Start Date
+                    </div>
+                    <div class="text-sm">{{ projectData()?.startDate | customDate }}</div>
+                </div>
+                <div class="col-6" *ngIf="projectData()?.endDate">
+                    <div class="title">
+                        End Date
+                    </div>
+                    <div class="text-sm">{{ projectData()?.endDate | customDate }}</div>
+                </div>
+                <div class="col-12" *ngIf="projectData()?.budget">
+                    <div class="title">
+                        Budget
+                    </div>
+                    <div class="text-sm">{{ formatCurrency(projectData()?.budget) }}</div>
+                </div>
+            </div>
+
+            <!-- Website Details Section - Only for Website projects -->
+            <div [style.margin-bottom.rem]=".5" [style.margin-top.rem]="1.5" *ngIf="isWebsiteProject() && (projectData()?.websiteName || projectData()?.websiteUrl || projectData()?.hostingUsername)">
+                <app-input-heading heading="Website Details"></app-input-heading>
+            </div>
+            <div class="grid" *ngIf="isWebsiteProject() && (projectData()?.websiteName || projectData()?.websiteUrl || projectData()?.hostingUsername)">
+                <div class="col-6" *ngIf="projectData()?.websiteName">
+                    <div class="title">Website Name</div>
+                    <div class="text-sm">{{ projectData()?.websiteName || '-' }}</div>
+                </div>
+                <div class="col-6" *ngIf="projectData()?.websiteUrl">
+                    <div class="title">Website URL</div>
+                    <div class="text-sm">{{ projectData()?.websiteUrl || '-' }}</div>
+                </div>
+                <div class="col-6" *ngIf="projectData()?.hostingUsername">
+                    <div class="title">Hosting Username</div>
+                    <div class="text-sm">{{ projectData()?.hostingUsername || '-' }}</div>
+                </div>
+            </div>
+
+            <!-- SEO Project Details Section - Only for SEO projects -->
+            <div [style.margin-bottom.rem]=".5" [style.margin-top.rem]="1.5" *ngIf="isSeoProject() && (projectData()?.projectName || projectData()?.projectUrl || projectData()?.targetLocation)">
+                <app-input-heading heading="SEO Project Details"></app-input-heading>
+            </div>
+            <div class="grid" *ngIf="isSeoProject() && (projectData()?.projectName || projectData()?.projectUrl || projectData()?.targetLocation)">
+                <div class="col-6" *ngIf="projectData()?.projectName">
+                    <div class="title">Project Name</div>
+                    <div class="text-sm">{{ projectData()?.projectName || '-' }}</div>
+                </div>
+                <div class="col-6" *ngIf="projectData()?.projectUrl">
+                    <div class="title">Project URL</div>
+                    <div class="text-sm">{{ projectData()?.projectUrl || '-' }}</div>
+                </div>
+                <div class="col-6" *ngIf="projectData()?.targetLocation">
+                    <div class="title">Target Location</div>
+                    <div class="text-sm">{{ projectData()?.targetLocation || '-' }}</div>
+                </div>
+                <div class="col-6" *ngIf="projectData()?.numberOfKeyword !== undefined">
+                    <div class="title">Number of Keywords</div>
+                    <div class="text-sm">{{ projectData()?.numberOfKeyword || 0 }}</div>
+                </div>
+            </div>
+
+            <!-- Website Admin Section - Only for SEO projects -->
+            <div [style.margin-bottom.rem]=".5" [style.margin-top.rem]="1.5" *ngIf="isSeoProject() && (projectData()?.websiteAdmin || projectData()?.adminPassword || projectData()?.loginLink)">
+                <app-input-heading heading="Website Admin"></app-input-heading>
+            </div>
+            <div class="grid" *ngIf="isSeoProject() && (projectData()?.websiteAdmin || projectData()?.adminPassword || projectData()?.loginLink)">
+                <div class="col-6" *ngIf="projectData()?.websiteAdmin">
+                    <div class="title">Website Admin</div>
+                    <div class="text-sm">{{ projectData()?.websiteAdmin || '-' }}</div>
+                </div>
+                <div class="col-6" *ngIf="projectData()?.adminPassword">
+                    <div class="title">Admin Password</div>
+                    <div class="text-sm">••••••••</div>
+                </div>
+                <div class="col-6" *ngIf="projectData()?.loginLink">
+                    <div class="title">Login Link</div>
+                    <div class="text-sm">{{ projectData()?.loginLink || '-' }}</div>
+                </div>
+            </div>
+
+            <!-- Gmail Info Section - Only for SEO projects -->
+            <div [style.margin-bottom.rem]=".5" [style.margin-top.rem]="1.5" *ngIf="isSeoProject() && (projectData()?.gmailId || projectData()?.gmailPassword)">
+                <app-input-heading heading="Gmail Info"></app-input-heading>
+            </div>
+            <div class="grid" *ngIf="isSeoProject() && (projectData()?.gmailId || projectData()?.gmailPassword)">
+                <div class="col-6" *ngIf="projectData()?.gmailId">
+                    <div class="title">Gmail ID</div>
+                    <div class="text-sm">{{ projectData()?.gmailId || '-' }}</div>
+                </div>
+                <div class="col-6" *ngIf="projectData()?.gmailPassword">
+                    <div class="title">Gmail Password</div>
+                    <div class="text-sm">••••••••</div>
+                </div>
+            </div>
+
+            <!-- Google Search Console Section - Only for SEO projects -->
+            <div [style.margin-bottom.rem]=".5" [style.margin-top.rem]="1.5" *ngIf="isSeoProject() && (projectData()?.googleSearchConsoleId || projectData()?.consolePassword)">
+                <app-input-heading heading="Google Search Console"></app-input-heading>
+            </div>
+            <div class="grid" *ngIf="isSeoProject() && (projectData()?.googleSearchConsoleId || projectData()?.consolePassword)">
+                <div class="col-6" *ngIf="projectData()?.googleSearchConsoleId">
+                    <div class="title">Google Search Console ID</div>
+                    <div class="text-sm">{{ projectData()?.googleSearchConsoleId || '-' }}</div>
+                </div>
+                <div class="col-6" *ngIf="projectData()?.consolePassword">
+                    <div class="title">Console Password</div>
+                    <div class="text-sm">••••••••</div>
+                </div>
+            </div>
+
+            <!-- GA Info Section - Only for SEO projects -->
+            <div [style.margin-bottom.rem]=".5" [style.margin-top.rem]="1.5" *ngIf="isSeoProject() && (projectData()?.gaId || projectData()?.gaPassword)">
+                <app-input-heading heading="Google Analytics"></app-input-heading>
+            </div>
+            <div class="grid" *ngIf="isSeoProject() && (projectData()?.gaId || projectData()?.gaPassword)">
+                <div class="col-6" *ngIf="projectData()?.gaId">
+                    <div class="title">GA ID</div>
+                    <div class="text-sm">{{ projectData()?.gaId || '-' }}</div>
+                </div>
+                <div class="col-6" *ngIf="projectData()?.gaPassword">
+                    <div class="title">GA Password</div>
+                    <div class="text-sm">••••••••</div>
+                </div>
+            </div>
+
+            <!-- Tag Manager Section - Only for SEO projects -->
+            <div [style.margin-bottom.rem]=".5" [style.margin-top.rem]="1.5" *ngIf="isSeoProject() && (projectData()?.tagManagerId || projectData()?.tagManagerPassword)">
+                <app-input-heading heading="Tag Manager Info"></app-input-heading>
+            </div>
+            <div class="grid" *ngIf="isSeoProject() && (projectData()?.tagManagerId || projectData()?.tagManagerPassword)">
+                <div class="col-6" *ngIf="projectData()?.tagManagerId">
+                    <div class="title">Tag Manager ID</div>
+                    <div class="text-sm">{{ projectData()?.tagManagerId || '-' }}</div>
+                </div>
+                <div class="col-6" *ngIf="projectData()?.tagManagerPassword">
+                    <div class="title">Tag Manager Password</div>
+                    <div class="text-sm">••••••••</div>
+                </div>
+            </div>
+
+            <div [style.margin-bottom.rem]=".5" [style.margin-top.rem]="1.5" *ngIf="projectData()?.description">
+                <app-input-heading heading="Description"></app-input-heading>
+            </div>
+            <div class="full-width" *ngIf="projectData()?.description">
+                <div class="text-sm">
+                    {{ projectData()?.description || getDefaultDescription() }}
+                </div>
+            </div>
+
+            <!-- Logo Preview Section -->
+            <div [style.margin-bottom.rem]="1.5" [style.margin-top.rem]="1.5" *ngIf="hasLogo()">
+                <app-input-heading heading="Project Logo"></app-input-heading>
+                <div [style.display]="'flex'" [style.justifyContent]="'center'" [style.margin-top.rem]="1" [style.margin-bottom.rem]="1">
+                    <div [style.position]="'relative'" [style.width.rem]="12" [style.height.rem]="12" [style.border]="'1px solid var(--tui-base-03)'" [style.border-radius]="'8px'" [style.overflow]="'hidden'" [style.background]="'var(--tui-base-02)'">
+                        <img 
+                            [src]="getLogoUrl()" 
+                            [alt]="'Project Logo'"
+                            [style.width]="'100%'"
+                            [style.height]="'100%'"
+                            [style.object-fit]="'contain'"
+                            [style.padding]="'0.5rem'"
+                            (error)="$event.target.style.display='none'">
+                        <div *ngIf="!getLogoUrl()" [style.display]="'flex'" [style.align-items]="'center'" [style.justify-content]="'center'" [style.width]="'100%'" [style.height]="'100%'">
+                            <tui-avatar appearance="secondary" src="@tui.image" [style.width.rem]="4" [style.height.rem]="4"></tui-avatar>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</tui-drawer>

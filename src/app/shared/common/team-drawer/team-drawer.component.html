@@ -1,0 +1,246 @@
+<!-- Success Notification - Positioned on right side top -->
+<div *ngIf="submissionStatus() === 'success'" class="notification-success">
+  <tui-notification size="l" appearance="success">
+    Member added successfully!
+    <button icon="assets/images/icons/success.svg" iconStart="@tui.x" tuiIconButton type="button"
+      (click)="submissionStatus.set('idle')">
+      Close
+    </button>
+  </tui-notification>
+</div>
+
+<!-- Error Notification - Positioned on right side top -->
+<div *ngIf="submissionStatus() === 'error'" class="notification-error">
+  <tui-notification size="m" appearance="error">
+    Please fill all required fields correctly.
+    <button icon="assets/images/icons/error.svg" iconStart="@tui.x" tuiIconButton type="button"
+      (click)="submissionStatus.set('idle')">
+      Close
+    </button>
+  </tui-notification>
+</div>
+
+<tui-drawer *tuiPopup="open()">
+  <div class="tui-scrollbar">
+    <form [formGroup]="teamMembersForm" [style.max-width.rem]="35" tuiForm="m" (ngSubmit)="onSubmit()"
+      (keypress)="onKeyPress($event)" [style.pointer-events]="isViewMode ? 'none' : 'auto'">
+      
+      <!-- Custom template for project dropdown items -->
+      <ng-template #projectContent let-project>
+        {{ project.name }}
+      </ng-template>
+
+      <header tuiHeader>
+        <h3 tuiTitle>
+          {{ isViewMode ? 'View Team Member' : (editingMemberId ? 'Edit Team Member' : 'Invite Team Members') }}
+          <span tuiSubtitle>
+            {{ isViewMode ? 'View team member details and their access permissions.' : (editingMemberId ? 'Update team member details and their access permissions.' : 'Invite colleagues to your
+            SEO team and assign them roles based on what they need to access — from full admin control to content creation
+            and analytics.') }}
+          </span>
+        </h3>
+        <button appearance="primary" iconStart="@tui.x" tuiIconButton type="button" (click)="closeDrawer()"
+          [style.pointer-events]="'auto'">
+          Close
+        </button>
+      </header>
+
+      <!-- Preview section - shows saved members data -->
+      <div tuiCell class="flex-info px-1" *ngFor="let member of savedMembers; let i = index">
+        <ng-container *ngIf="!(isEditing && editingIndex === i)">
+          <tui-avatar [src]="member.nameValue | tuiInitials" size="m" />
+          <div tuiAccessories tuiTitle [style.align-self]="'auto'">
+            <span [style.font-weight]="'var(--medium)'">
+              {{ member.nameValue }}
+            </span>
+            <div tuiSubtitle [style.color]="'var(--tui-text-secondary)'">
+              {{ member.roleGenderValue?.name || member.roleGenderValue }} • {{ (member.role?.name ||
+              teamMembersForm.get('role')?.value?.name || 'No role selected') }} • {{ (member.project?.name ||
+              projectFormControl.value?.name || 'No project selected') }} • {{ getPermissionsLabelForMember(member) }} •
+              {{ member.phoneValue }} • {{ member.emailValue }}
+            </div>
+          </div>
+          <div tuiTitle>
+            <button iconStart="@tui.pen-line" tuiIconButton type="button" size="m" appearance="flat"
+              (click)="editMember(i)">Edit</button>
+          </div>
+        </ng-container>
+      </div>
+
+   
+
+      <!-- Team Members Form Array -->
+      <ng-container formArrayName="members">
+        <ng-container *ngFor="let memberForm of teamMembers.controls; let i = index" [formGroupName]="i">
+
+          <fieldset>
+            <div class="stack">
+              <tui-textfield>
+                <label tuiLabel>Full Name*</label>
+                <input formControlName="nameValue" tuiTextfield class="custom-small-input" placeholder="Full Name" 
+                  [readonly]="isViewMode" />
+              </tui-textfield>
+              <tui-error formControlName="nameValue" [error]="[] | tuiFieldError | async"
+                [style.margin-top.rem]="0.0001" />
+            </div>
+
+            <div class="stack">
+              <tui-textfield>
+                <input tuiInputPhoneInternational [countries]="countries" [(countryIsoCode)]="countryIsoCode"
+                  formControlName="phoneValue" #phoneInputRef (focus)="onPhoneFocus()" (click)="onPhoneClick($event)"
+                  [readonly]="isViewMode" />
+              </tui-textfield>
+
+              <tui-error formControlName="phoneValue" [error]="[] | tuiFieldError | async"
+                [style.margin-top.rem]="0.0001" />
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <div class="stack">
+              <tui-textfield>
+                <label tuiLabel>Email*</label>
+                <input formControlName="emailValue" tuiTextfield class="custom-small-input" placeholder="Email" 
+                  [readOnly]="isViewMode" />
+              </tui-textfield>
+              <small class="input-des"
+                [style.display]="(memberForm.get('emailValue')?.errors && memberForm.get('emailValue')?.touched) ? 'none' : 'block'">
+                <span *ngIf="!isViewMode">This will be the email the user signs in.</span>
+              </small>
+              <tui-error formControlName="emailValue" [error]="[] | tuiFieldError | async"
+                [style.margin-top.rem]="0.0001" />
+            </div>
+
+            <div class="stack" *ngIf="!isViewMode">
+              <tui-textfield>
+                <label tuiLabel>{{ editingMemberId ? 'Reset Password' : 'Password' }}<span *ngIf="!editingMemberId">*</span></label>
+                <input [placeholder]="editingMemberId ? 'Reset Password' : 'Password'" tuiTextfield type="password" formControlName="passwordValue" />
+                <tui-icon tuiPassword />
+              </tui-textfield>
+              <small class="input-des"
+                [style.display]="(memberForm.get('passwordValue')?.errors && memberForm.get('passwordValue')?.touched) ? 'none' : 'block'">
+                <span *ngIf="!editingMemberId">Must be at least 8 characters long.</span>
+                <span *ngIf="editingMemberId"> Must be at least 8 characters long.</span>
+              </small>
+              <tui-error formControlName="passwordValue" [error]="[] | tuiFieldError | async"
+                [style.margin-top.rem]="0.0001" />
+            </div>
+          </fieldset>
+
+          <!-- Divider between members -->
+          <div *ngIf="i < teamMembers.length - 1" class="member-divider"></div>
+        </ng-container>
+      </ng-container>
+
+      <!-- Project dropdown -->
+      <div *ngIf="!loadingProjects() && shouldShowProjectList()" class="stack">
+      <app-input-heading heading="Choose Project"></app-input-heading>
+        <tui-textfield tuiChevron [stringify]="stringifyProject" [tuiTextfieldCleaner]="!isViewMode" 
+          [style.margin-top.rem]=".75">
+          <label tuiLabel>Select Project</label>
+          <input tuiSelect [formControl]="projectFormControl" placeholder="Choose Project" [readOnly]="isViewMode" />
+          <tui-data-list-wrapper *tuiTextfieldDropdown new [items]="projectList" 
+            [itemContent]="projectContent" />
+        </tui-textfield>
+        <small class="input-des"
+                [style.display]="(projectFormControl.get('emailValue')?.errors && projectFormControl.get('emailValue')?.touched) ? 'none' : 'block'">
+                <span *ngIf="!isViewMode">Select project if you want to assign permissions to a specific SEO project.</span>
+              </small>
+        <tui-error [formControl]="projectFormControl" [error]="[] | tuiFieldError | async"
+          [style.margin-top.rem]="0.0001" />
+      </div>
+
+      <!-- Hidden form control to maintain project_id when it's already set -->
+      <div *ngIf="hasExistingProjectId()" style="display: none;">
+        <input [formControl]="projectFormControl" />
+      </div>
+
+      <!-- permissions list (hidden when showPermissions is false or project is not selected) -->
+      <!--
+      <ng-container *ngIf="showPermissions && (projectFormControl.value || hasExistingProjectId())">
+        <app-input-heading heading="Choose Permissions"></app-input-heading>
+        <div class="permissions-list">
+          <div class="card-container">
+            <div *ngFor="let module of modulesData" class="permissions-list-item">
+              <div class="flex-label-container" style="cursor: pointer;">
+                <label tuiLabel class="flex-label" (click)="$event.stopPropagation()">
+                  <input size="m" tuiCheckbox type="checkbox" [formControl]="getMainModuleControl(module.id)"
+                    (change)="toggleModuleChildren(module)" [indeterminate]="isModuleIndeterminate(module)" />
+                  {{module.name}} <tui-badge>{{getModuleSelectedCount(module)}}/{{module.childModules?.length ||
+                    0}}</tui-badge>
+                </label>
+              </div>
+
+              <div class="grid" *ngIf="module.childModules && module.childModules.length > 0">
+                <div class="moduels-col" *ngFor="let child of (module.childModules || [])">
+                  <label tuiLabel class="flex">
+                    <input size="m" tuiCheckbox type="checkbox"
+                      [formControl]="getChildModuleControl(module.id, child.id)"
+                      (change)="onChildModuleChange(module)" />
+                    {{child.name}}
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+      -->
+
+      <!-- Add Member button - saves current member and clears form (hidden in edit mode) -->
+      <div *ngIf="!editingMemberId && !isEditing">
+        <button iconStart="@tui.plus" tuiButton type="button" size="s" appearance="secondary"
+          [disabled]="!canSaveMember()" (click)="onAddAnother()">
+          Add Another
+        </button>
+      </div>
+
+      <app-input-heading heading="Choose Role"></app-input-heading>
+
+      <!-- Loading state for roles -->
+      <div *ngIf="loadingRoles()" class="role-loading">
+        <tui-notification size="m" appearance="info" icon="@tui.loader">
+          <b>Loading Roles...</b>
+          <p>Please wait while we load available roles from the server.</p>
+        </tui-notification>
+      </div>
+
+      <!-- Roles list -->
+      <div *ngIf="!loadingRoles()" class="role-list">
+        <div class="role-item">
+          <tui-radio-list formControlName="role" [items]="getFilteredRoleList()"
+              [itemContent]="roleContent" [readOnly]="isViewMode"></tui-radio-list>
+          <ng-template #roleContent let-item>
+            <span tuiTitle>
+              {{ item.name }}
+              <span [style.font]="'var(--tui-font-text-ui-s)'" [style.color]="'var(--tui-text-secondary)'">{{
+                item.description }}</span>
+            </span>
+          </ng-template>
+        </div>
+      </div>
+
+      <app-input-heading heading="Note"></app-input-heading>
+      <ul>
+        <li>You can assign different roles to limit what each user can view or manage.</li>
+        <li>Team members can be assigned to specific SEO projects for better organization.</li>
+        <li>Invitees will receive an email with instructions to join and set up their account.</li>
+        <li>You can update roles and permissions later from the Users & Roles section.</li>
+      </ul>
+    </form>
+  </div>
+  <footer style="display: flex; justify-content: flex-end; gap: 1rem; padding: 1rem;" [style.pointer-events]="'auto'">
+    <button appearance="text" size="m" tuiButton type="button" (click)="closeDrawer()"
+      [style.pointer-events]="'auto'">
+      {{ isViewMode ? 'Close' : 'Cancel' }}
+    </button>
+    <button *ngIf="!isViewMode" appearance="primary" size="m" tuiButton type="button" 
+      (click)="onSubmit()" [style.pointer-events]="'auto'">
+      <span *ngIf="submissionStatus() === 'success'">Submitted!</span>
+      <span *ngIf="submissionStatus() !== 'success'">
+        {{ editingMemberId ? 'Update' : 'Sent Invite' }}
+      </span>
+    </button>
+  </footer>
+</tui-drawer>
+

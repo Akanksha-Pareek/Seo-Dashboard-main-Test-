@@ -1,0 +1,71 @@
+<div class="review-dialog">
+  <header tuiHeader>
+    <h3 tuiTitle>
+      Review Task
+      <span tuiSubtitle>
+        Submit your review with image and comments.
+      </span>
+    </h3>
+ 
+  </header>
+
+  <form [formGroup]="reviewForm" tuiForm="m" (ngSubmit)="submit()">
+   
+    <div  [style.margin-top.rem]="1.5">
+      <app-input-heading heading="Upload Image"></app-input-heading>
+    </div>
+
+    <label tuiInputFiles>
+      <input
+          tuiInputFiles
+          [formControl]="imageControl"
+      />
+      <ng-template let-dragged>
+          <div
+              *ngIf="dragged; else base"
+              class="content"
+          >
+              <tui-avatar
+                  appearance="secondary"
+                  src="@tui.droplet"
+              />
+              <div>
+                  Drop it like it's hot!
+                  <br />
+                  <br />
+              </div>
+          </div>
+          <ng-template #base>
+              <div class="content">
+                  <tui-avatar
+                      appearance="secondary"
+                      src="@tui.cloud-upload"
+                  />
+                  <div>
+                      Drag and drop file here or
+                      <a tuiLink>click to upload</a>
+                  </div>
+              </div>
+          </ng-template>
+      </ng-template>
+  </label>
+    <app-input-heading heading="Review Comments"></app-input-heading>
+
+
+    <tui-textfield>
+      <label tuiLabel>Review Comments</label>
+      <textarea placeholder="Enter your review comments here..." tuiTextarea formControlName="comment"  [max]="6"
+      [min]="3"></textarea>
+    </tui-textfield>
+    <tui-error formControlName="comment" [error]="[] | tuiFieldError | async" />
+
+  </form>
+  <footer [style.display]="'flex'" [style.justifyContent]="'flex-end'" [style.gap]="'1rem' " [style.margin-top.rem]="'1.5'">
+    <button appearance="secondary" size="m" tuiButton type="button" (click)="cancel()">
+      Cancel
+    </button>
+    <button tuiButton size="m" type="submit">
+      Submit
+    </button>
+  </footer>
+</div>

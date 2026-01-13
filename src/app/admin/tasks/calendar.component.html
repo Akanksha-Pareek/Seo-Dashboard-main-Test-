@@ -1,0 +1,30 @@
+<div class="calendar">
+  <div class="calendar-header">
+    <h1 tuiTitle>Calendar View</h1>
+    <div class="calendar-controls">
+      <button tuiButton appearance="secondary" iconStart="@tui.chevron-left" (click)="previousMonth()"></button>
+      <span class="month-year">{{ currentDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) }}</span>
+      <button tuiButton appearance="secondary" iconStart="@tui.chevron-right" (click)="nextMonth()"></button>
+    </div>
+  </div>
+
+  <div class="calendar-grid">
+    <div class="weekdays">
+      <div *ngFor="let day of ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']" class="weekday">
+        {{ day }}
+      </div>
+    </div>
+    <div class="calendar-days">
+      <div *ngFor="let day of getDaysInMonth()" class="calendar-day" [class.empty]="day === null">
+        <div class="day-number">{{ day }}</div>
+        <div class="day-tasks">
+          <div *ngFor="let task of getTasksForDate(day)" class="task-item">
+            <tui-avatar size="s">{{ task.assignee[0] }}</tui-avatar>
+            <span>{{ task.name }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

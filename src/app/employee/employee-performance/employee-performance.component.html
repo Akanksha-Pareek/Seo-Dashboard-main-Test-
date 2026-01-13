@@ -1,0 +1,153 @@
+<div class="employee-performance-page">
+  <app-head [title]="'My Performance'"
+    [subtitle]="'Track Your Performance Metrics • Updated ' + getLastUpdatedTime()">
+  </app-head>
+
+  <!-- Performance Statistics Cards -->
+  <div class="stats-section">
+    <div tuiCardLarge class="stat-card stat-card-highlight" data-card-color="success">
+      <div class="stat-content">
+        <div class="stat-icon" data-color="success">
+          <tui-icon icon="@tui.check-circle"></tui-icon>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value">{{ performance.completionRate }}%</div>
+          <div class="stat-label">Completion Rate</div>
+          <div class="stat-subtitle">{{ performance.completedTasks }} of {{ performance.totalTasks }} tasks</div>
+        </div>
+      </div>
+    </div>
+    <div tuiCardLarge class="stat-card" data-card-color="info">
+      <div class="stat-content">
+        <div class="stat-icon" data-color="info">
+          <tui-icon icon="@tui.clock"></tui-icon>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value">{{ performance.averageCompletionTime }}h</div>
+          <div class="stat-label">Avg Completion Time</div>
+          <div class="stat-subtitle">Per task</div>
+        </div>
+      </div>
+    </div>
+    <div tuiCardLarge class="stat-card" data-card-color="primary">
+      <div class="stat-content">
+        <div class="stat-icon" data-color="primary">
+          <tui-icon icon="@tui.calendar"></tui-icon>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value">{{ performance.tasksThisWeek }}</div>
+          <div class="stat-label">Tasks This Week</div>
+          <div class="stat-subtitle">Last 7 days</div>
+        </div>
+      </div>
+    </div>
+    <div tuiCardLarge class="stat-card" data-card-color="accent">
+      <div class="stat-content">
+        <div class="stat-icon" data-color="accent">
+          <tui-icon icon="@tui.calendar"></tui-icon>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value">{{ performance.tasksThisMonth }}</div>
+          <div class="stat-label">Tasks This Month</div>
+          <div class="stat-subtitle">Last 30 days</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Additional Performance Metrics -->
+  <div class="performance-metrics">
+    <div tuiCardLarge class="metric-card">
+      <h3 tuiTitle size="s">On-Time Completion Rate</h3>
+      <div class="metric-value">{{ performance.onTimeCompletionRate }}%</div>
+      <div class="metric-description">Tasks completed before or on due date</div>
+      <div class="metric-progress">
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="performance.onTimeCompletionRate"></div>
+        </div>
+      </div>
+    </div>
+    <div tuiCardLarge class="metric-card">
+      <h3 tuiTitle size="s">Task Status Breakdown</h3>
+      <div class="status-breakdown">
+        <div class="status-item">
+          <tui-badge tuiStatus appearance="positive" size="s">Completed</tui-badge>
+          <span class="status-count">{{ performance.completedTasks }}</span>
+        </div>
+        <div class="status-item">
+          <tui-badge tuiStatus appearance="info" size="s">In Progress</tui-badge>
+          <span class="status-count">{{ performance.inProgressTasks }}</span>
+        </div>
+        <div class="status-item">
+          <tui-badge tuiStatus appearance="warning" size="s">Pending</tui-badge>
+          <span class="status-count">{{ performance.pendingTasks }}</span>
+        </div>
+      </div>
+    </div>
+    <div tuiCardLarge class="metric-card">
+      <h3 tuiTitle size="s">Overall Statistics</h3>
+      <div class="overall-stats">
+        <div class="stat-row">
+          <span class="stat-label">Total Tasks Assigned:</span>
+          <span class="stat-value-large">{{ performance.totalTasks }}</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Tasks Completed:</span>
+          <span class="stat-value-large positive">{{ performance.completedTasks }}</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Tasks In Progress:</span>
+          <span class="stat-value-large info">{{ performance.inProgressTasks }}</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Tasks Pending:</span>
+          <span class="stat-value-large warning">{{ performance.pendingTasks }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Completed Tasks -->
+  <div class="recent-tasks-section" *ngIf="performance.recentTasks.length > 0">
+    <h2 tuiTitle size="s" class="section-title">Recent Completed Tasks</h2>
+    <div class="recent-tasks-list">
+      <div tuiCardLarge *ngFor="let task of performance.recentTasks" class="recent-task-card">
+        <div class="task-header">
+          <h4>{{ task.taskName }}</h4>
+          <tui-badge tuiStatus appearance="positive" size="s">Completed</tui-badge>
+        </div>
+        <div class="task-details">
+          <span class="detail-item">
+            <tui-icon icon="@tui.folder"></tui-icon>
+            {{ task.projectName }}
+          </span>
+          <span class="detail-item" *ngIf="task.completedDate">
+            <tui-icon icon="@tui.calendar"></tui-icon>
+            {{ task.completedDate | date: 'short' }}
+          </span>
+          <span class="detail-item">
+            <tui-icon icon="@tui.flag"></tui-icon>
+            Priority: {{ task.priority }}
+          </span>
+        </div>
+        <div class="task-submission" *ngIf="task.submission">
+          <p class="submission-note">{{ task.submission.note }}</p>
+          <a *ngIf="task.submission.link" [href]="task.submission.link" target="_blank" class="submission-link">
+            <tui-icon icon="@tui.link"></tui-icon>
+            View Work
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="performance.recentTasks.length === 0 && performance.totalTasks === 0">
+    <div tuiCardLarge class="empty-card">
+      <tui-icon icon="@tui.chart-line" size="xl" class="empty-icon"></tui-icon>
+      <h3 tuiTitle size="m">No Performance Data Yet</h3>
+      <p class="empty-description">Complete some tasks to see your performance metrics here.</p>
+    </div>
+  </div>
+</div>
+

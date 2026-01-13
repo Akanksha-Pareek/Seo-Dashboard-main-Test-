@@ -1,0 +1,35 @@
+<div class="reports">
+  <div class="reports-header">
+    <h1 tuiTitle>Reports</h1>
+    <button tuiButton appearance="primary" iconStart="@tui.plus">
+      New Report
+    </button>
+  </div>
+
+  <div class="stats-grid">
+    <div tuiCardLarge *ngFor="let stat of stats" class="stat-card">
+      <div class="stat-label">{{ stat.label }}</div>
+      <div class="stat-value">{{ stat.value }}</div>
+      <div class="stat-change" [class.positive]="stat.positive" [class.negative]="!stat.positive">
+        {{ stat.change }}
+      </div>
+    </div>
+  </div>
+
+  <div class="reports-list">
+    <h2 tuiTitle>Recent Reports</h2>
+    <div class="reports-grid">
+      <div tuiCardLarge *ngFor="let report of reports" class="report-card">
+        <div class="report-icon">
+          <tui-icon [icon]="report.icon"></tui-icon>
+        </div>
+        <div class="report-info">
+          <h3>{{ report.name }}</h3>
+          <p>{{ report.type }} • {{ report.date }}</p>
+        </div>
+        <button tuiButton appearance="secondary" iconStart="@tui.download"></button>
+      </div>
+    </div>
+  </div>
+</div>
+

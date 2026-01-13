@@ -1,0 +1,22 @@
+<div class="inbox">
+  <div class="inbox-header">
+    <h1 tuiTitle>Inbox</h1>
+    <tui-badge appearance="accent">{{ unreadCount }} Unread</tui-badge>
+  </div>
+
+  <div class="messages-list">
+    <div tuiCardLarge *ngFor="let message of messages" class="message-card" [class.unread]="message.unread">
+      <tui-avatar>{{ message.avatar }}</tui-avatar>
+      <div class="message-content">
+        <div class="message-header">
+          <h3>{{ message.from }}</h3>
+          <span class="time">{{ message.time }}</span>
+        </div>
+        <p class="subject">{{ message.subject }}</p>
+        <p class="preview">{{ message.preview }}</p>
+      </div>
+      <tui-badge *ngIf="message.unread" appearance="accent"></tui-badge>
+    </div>
+  </div>
+</div>
+

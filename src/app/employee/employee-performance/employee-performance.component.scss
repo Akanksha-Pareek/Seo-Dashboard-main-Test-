@@ -1,0 +1,387 @@
+.employee-performance-page {
+  background: var(--tui-base-01);
+
+  .stats-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+    margin-top: 1rem;
+
+    .stat-card {
+      padding: 1.5rem;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+      position: relative;
+      background: var(--tui-background-base-alt);
+      border: 1px solid var(--tui-border-normal);
+
+      &[data-card-color="neutral"] {
+        background: var(--tui-background-base-alt);
+        border: 1px solid var(--tui-border-normal);
+      }
+
+      &[data-card-color="success"] {
+        background: var(--tui-background-base-alt);
+        border: 1px solid var(--tui-status-positive-pale);
+      }
+
+      &[data-card-color="info"] {
+        background: var(--tui-background-base-alt);
+        border: 1px solid var(--tui-status-info-pale);
+      }
+
+      &[data-card-color="warning"] {
+        background: var(--tui-background-base-alt);
+        border: 1px solid var(--tui-status-warning-pale);
+      }
+
+      &[data-card-color="primary"] {
+        background: var(--tui-background-base-alt);
+        border: 1px solid var(--tui-base-03);
+      }
+
+      &[data-card-color="accent"] {
+        background: var(--tui-background-base-alt);
+        border: 1px solid var(--tui-status-info-pale);
+      }
+
+      &.stat-card-highlight {
+        border: 2px solid var(--tui-base-03);
+      }
+
+      .stat-content {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-block-start: 0;
+
+        .stat-icon {
+          width: 48px;
+          height: 48px;
+          border-radius: 10px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          background: var(--tui-base-02);
+
+          &[data-color="primary"] {
+            background: var(--tui-base-02);
+            color: var(--tui-text-02);
+          }
+
+          &[data-color="success"] {
+            background: var(--tui-status-positive-pale);
+            color: var(--tui-status-positive);
+          }
+
+          &[data-color="info"] {
+            background: var(--tui-status-info-pale);
+            color: var(--tui-status-info);
+          }
+
+          &[data-color="accent"] {
+            background: var(--tui-status-info-pale);
+            color: var(--tui-status-info);
+          }
+
+          &[data-color="warning"] {
+            background: var(--tui-status-warning-pale);
+            color: var(--tui-status-warning);
+          }
+
+          tui-icon {
+            font-size: 24px;
+          }
+        }
+
+        .stat-info {
+          flex: 1;
+          min-width: 0;
+
+          .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+            color: var(--tui-text-01);
+            letter-spacing: -0.02em;
+          }
+
+          .stat-label {
+            color: var(--tui-text-01);
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+          }
+
+          .stat-subtitle {
+            color: var(--tui-text-02);
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            line-height: 1.4;
+          }
+        }
+      }
+    }
+  }
+
+  .performance-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+
+    .metric-card {
+      padding: 1.5rem;
+      border-radius: 12px;
+      border: 1px solid var(--tui-border-normal);
+      background: var(--tui-background-base-alt);
+
+      h3 {
+        margin-bottom: 1rem;
+        color: var(--tui-text-01);
+      }
+
+      .metric-value {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--tui-status-positive);
+        margin-bottom: 0.5rem;
+      }
+
+      .metric-description {
+        color: var(--tui-text-02);
+        font-size: 0.875rem;
+        margin-bottom: 1rem;
+      }
+
+      .metric-progress {
+        margin-top: 1rem;
+
+        .progress-bar {
+          width: 100%;
+          height: 8px;
+          background: var(--tui-base-03);
+          border-radius: 4px;
+          overflow: hidden;
+
+          .progress-fill {
+            height: 100%;
+            background: var(--tui-status-positive);
+            border-radius: 4px;
+            transition: width 0.6s ease;
+          }
+        }
+      }
+
+      .status-breakdown {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-top: 1rem;
+
+        .status-item {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 0.75rem;
+          background: var(--tui-base-02);
+          border-radius: 8px;
+
+          .status-count {
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: var(--tui-text-01);
+          }
+        }
+      }
+
+      .overall-stats {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-top: 1rem;
+
+        .stat-row {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 0.75rem;
+          background: var(--tui-base-02);
+          border-radius: 8px;
+
+          .stat-label {
+            color: var(--tui-text-02);
+            font-size: 0.875rem;
+            font-weight: 500;
+          }
+
+          .stat-value-large {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--tui-text-01);
+
+            &.positive {
+              color: var(--tui-status-positive);
+            }
+
+            &.info {
+              color: var(--tui-status-info);
+            }
+
+            &.warning {
+              color: var(--tui-status-warning);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .recent-tasks-section {
+    margin-top: 2rem;
+
+    .section-title {
+      margin-bottom: 1.5rem;
+      color: var(--tui-text-01);
+    }
+
+    .recent-tasks-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 1.5rem;
+
+      .recent-task-card {
+        padding: 1.5rem;
+        border-radius: 12px;
+        border: 1px solid var(--tui-border-normal);
+        background: var(--tui-background-base-alt);
+        transition: all 0.2s ease;
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .task-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 1rem;
+          padding-bottom: 0.75rem;
+          border-bottom: 1px solid var(--tui-base-03);
+
+          h4 {
+            margin: 0;
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--tui-text-01);
+          }
+        }
+
+        .task-details {
+          display: flex;
+          gap: 1rem;
+          margin-bottom: 1rem;
+          flex-wrap: wrap;
+
+          .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--tui-text-02);
+
+            tui-icon {
+              font-size: 16px;
+            }
+          }
+        }
+
+        .task-submission {
+          padding-top: 1rem;
+          border-top: 1px solid var(--tui-base-03);
+
+          .submission-note {
+            color: var(--tui-text-02);
+            font-size: 0.875rem;
+            line-height: 1.5;
+            margin-bottom: 0.75rem;
+          }
+
+          .submission-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--tui-status-info);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+
+            &:hover {
+              color: var(--tui-status-info-hover);
+              text-decoration: underline;
+            }
+
+            tui-icon {
+              font-size: 16px;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .empty-state {
+    margin-top: 3rem;
+
+    .empty-card {
+      padding: 3rem;
+      text-align: center;
+      border-radius: 12px;
+      border: 1px solid var(--tui-border-normal);
+      background: var(--tui-background-base-alt);
+
+      .empty-icon {
+        color: var(--tui-text-03);
+        margin-bottom: 1rem;
+      }
+
+      h3 {
+        margin-bottom: 0.5rem;
+        color: var(--tui-text-01);
+      }
+
+      .empty-description {
+        color: var(--tui-text-02);
+        font-size: 0.875rem;
+      }
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .employee-performance-page {
+    padding: 1rem;
+
+    .stats-section {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .performance-metrics {
+      grid-template-columns: 1fr;
+    }
+
+    .recent-tasks-section {
+      .recent-tasks-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+}
+

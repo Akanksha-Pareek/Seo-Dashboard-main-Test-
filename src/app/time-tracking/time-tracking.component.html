@@ -1,0 +1,35 @@
+<div class="time-tracking">
+  <div class="time-header">
+    <h1 tuiTitle>Time Tracking</h1>
+    <div class="time-controls">
+      <button tuiButton [appearance]="isTracking ? 'error' : 'primary'" (click)="isTracking ? stopTracking() : startTracking()">
+        <tui-icon [icon]="isTracking ? '@tui.stop' : '@tui.play'"></tui-icon>
+        {{ isTracking ? 'Stop' : 'Start' }} Tracking
+      </button>
+    </div>
+  </div>
+
+  <div class="time-summary">
+    <div tuiCardLarge class="summary-card">
+      <h2>Total Time Today</h2>
+      <div class="total-time">{{ totalTime }}</div>
+    </div>
+  </div>
+
+  <div class="time-entries">
+    <h2 tuiTitle>Recent Entries</h2>
+    <div class="entries-list">
+      <div tuiCardLarge *ngFor="let entry of timeEntries" class="entry-card">
+        <div class="entry-info">
+          <h3>{{ entry.task }}</h3>
+          <p>{{ entry.project }} • {{ entry.date }}</p>
+        </div>
+        <div class="entry-time">
+          <tui-badge appearance="accent">{{ entry.time }}</tui-badge>
+          <tui-avatar size="s">{{ entry.assignee[0] }}</tui-avatar>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

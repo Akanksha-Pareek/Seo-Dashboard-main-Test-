@@ -1,0 +1,45 @@
+header {
+    margin-bottom: 1.5rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.title {
+    font: var(--tui-font-text-s);
+    color: var(--tui-text-secondary)
+}
+
+.text-sm {
+    font: var(--tui-font-text-s);
+    color: var(--tui-text-primary);
+    font-weight: 600;
+}
+
+.col-6 {
+    grid-column: span 1;
+}
+
+.col-12 {
+    grid-column: span 2;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bg-gray {
+    background: var(--tui-background-neutral-1);
+    padding: 1rem;
+    border-radius: 1rem;
+    margin-top: 1rem;
+}

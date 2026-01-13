@@ -1,0 +1,54 @@
+<div class="dashboard">
+  <div class="dashboard-header">
+    <h1 tuiTitle>Dashboard</h1>
+  </div>
+
+  <div class="stats-grid">
+    <div tuiCardLarge *ngFor="let stat of stats" class="stat-card">
+      <div class="stat-content">
+        <div class="stat-icon" [attr.data-color]="stat.color">
+          <tui-icon [icon]="stat.icon"></tui-icon>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value">{{ stat.value }}</div>
+          <div class="stat-label">{{ stat.label }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-content">
+    <div class="content-section">
+      <h2 tuiTitle size="s">Recent Activities</h2>
+      <div tuiCardLarge class="activities-card">
+        <div class="activity-item" *ngFor="let activity of recentActivities">
+          <div class="activity-icon">
+            <tui-icon [icon]="getActivityIcon(activity.type)"></tui-icon>
+          </div>
+          <div class="activity-info">
+            <div class="activity-title">{{ activity.title }}</div>
+            <div class="activity-time">{{ activity.time }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <h2 tuiTitle size="s">Upcoming Tasks</h2>
+      <div tuiCardLarge class="tasks-card">
+        <div class="task-item" *ngFor="let task of upcomingTasks">
+          <div class="task-info">
+            <div class="task-title">{{ task.title }}</div>
+            <div class="task-meta">
+              <tui-badge [appearance]="getPriorityAppearance(task.priority)">
+                {{ task.priority }}
+              </tui-badge>
+              <span class="task-due">{{ task.dueDate }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

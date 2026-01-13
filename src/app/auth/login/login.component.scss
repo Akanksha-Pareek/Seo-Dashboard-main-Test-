@@ -1,0 +1,94 @@
+.login-wrapper {
+  display: flex;
+  min-height: 100vh;
+  width: 100vw;
+  background-color: var(--tui-base-01);
+  overflow: hidden;
+
+  @media (max-width: 900px) {
+    flex-direction: column;
+  }
+}
+
+.brand-section {
+  flex: 1;
+  // Professional Deep Gradient
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  padding: 4rem;
+  position: relative;
+  overflow: hidden;
+
+  // Abstract pattern overlay
+  &::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background:
+      radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(168, 85, 247, 0.15) 0px, transparent 50%);
+    top: -50%;
+    left: -50%;
+    animation: pulse 15s ease-in-out infinite alternate;
+  }
+
+  .brand-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    max-width: 500px;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+
+  100% {
+    transform: scale(1.1);
+  }
+}
+
+.form-section {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  background-color: var(--tui-base-01);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 3rem;
+  background: var(--tui-base-01);
+  border-radius: 1.5rem;
+  // Subtle professional shadow
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.05),
+    0 10px 15px -3px rgba(0, 0, 0, 0.05);
+
+  // Border to define edges subtly
+  border: 1px solid var(--tui-base-03);
+}
+
+.tui-form__row {
+  margin-bottom: 2rem; // More breathing room
+}
+
+.submit-btn {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+// Ensure Taiga specific overrides are only for spacing
+.welcome-text {
+  margin-bottom: 3rem;
+}
